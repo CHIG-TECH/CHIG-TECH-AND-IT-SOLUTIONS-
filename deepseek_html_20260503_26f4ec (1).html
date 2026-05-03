@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>CHIG TECH & IT SOLUTIONS | Admin + User Management</title>
+    <title>CHIG TECH & IT SOLUTIONS </title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -173,6 +173,6 @@
     document.querySelectorAll('.dashboard-tab').forEach(t=>t.addEventListener('click',function(){ let tab=this.dataset.tab; document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active')); document.getElementById(tab).classList.add('active'); }));
     document.querySelectorAll('.admin-tab').forEach(t=>t.addEventListener('click',function(){ let tab=this.dataset.tab; document.querySelectorAll('.admin-tab-content').forEach(c=>c.classList.remove('active')); document.getElementById(`admin-${tab}`).classList.add('active'); if(tab==='products') renderAdminProducts(); if(tab==='users') renderAdminUsers(); if(tab==='courses') renderAdminCourses(); if(tab==='feedback') renderAdminFeedback(); if(tab==='orders') renderAdminOrders(); }));
 </script>
-<footer><div class="container"><p>© 2026 CHIG TECH & IT SOLUTIONS | Admin: Full product & user management | Shipping fees per product</p></div></footer>
+<footer><div class="container"><p>© 2026 CHIG TECH & IT SOLUTIONS | Shipping fees per product</p></div></footer>
 </body>
 </html>
