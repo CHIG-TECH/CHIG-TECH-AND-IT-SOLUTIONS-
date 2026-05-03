@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>CHIG TECH & IT SOLUTIONS </title>
+    <title>CHIG TECH & IT SOLUTIONS | Full Platform</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; transition: 0.2s; }
         :root {
             --primary: #D43F1A; --primary-dark: #B32D0C; --secondary: #0F2C2E;
             --success: #059669; --warning: #f59e0b; --bg-card: #ffffff; --border: #e2e8f0;
@@ -38,7 +38,7 @@
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
         .card { background: var(--bg-card); border-radius: 20px; padding: 18px; border: 1px solid var(--border); transition: 0.2s; }
         .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
-        .card-img { width: 100%; height: 160px; object-fit: cover; border-radius: 14px; margin-bottom: 12px; }
+        .card-img { width: 100%; height: 160px; object-fit: cover; border-radius: 14px; margin-bottom: 12px; background: #e2e8f0; }
         .badge { display: inline-block; background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 10px; border-radius: 30px; margin-right: 6px; margin-top: 6px; }
         .free-ship { background: var(--success); }
         .filter-bar { background: var(--bg-card); padding: 16px; border-radius: 60px; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; border: 1px solid var(--border); }
@@ -51,10 +51,13 @@
         .modal-content { background: var(--bg-card); border-radius: 28px; padding: 28px; max-width: 650px; width: 100%; max-height: 85vh; overflow-y: auto; }
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; }
-        .image-preview { width: 100%; max-height: 150px; object-fit: contain; border-radius: 12px; margin-top: 8px; border: 1px solid var(--border); }
+        .image-preview { width: 100%; max-height: 200px; object-fit: contain; border-radius: 12px; margin-top: 8px; border: 1px solid var(--border); background: #f0f0f0; }
         footer { background: var(--secondary); color: #cbd5e1; padding: 32px 0 20px; margin-top: 60px; text-align: center; }
         @media (max-width: 768px) { .dashboard-grid { grid-template-columns: 1fr; } }
-        .toast { position: fixed; bottom: 20px; right: 20px; background: var(--secondary); color: white; padding: 10px 20px; border-radius: 40px; z-index: 1200; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: var(--secondary); color: white; padding: 12px 24px; border-radius: 40px; z-index: 1200; animation: fadein 0.3s; }
+        .order-card { border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+        .admin-product-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 16px; }
+        .admin-product-img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
     </style>
 </head>
 <body>
@@ -69,110 +72,320 @@
 <div id="trainingView" class="view"><div class="container"><div class="section-title">🎓 ICT Courses</div><div class="grid" id="trainingGrid"></div></div></div>
 <div id="portfolioView" class="view"><div class="container"><div class="section-title">📁 Portfolio & Stationery</div><div class="grid" id="portfolioGrid"></div></div></div>
 <div id="feedbackView" class="view"><div class="container"><div class="section-title">⭐ Customer Feedback</div><div id="feedbackFullList"></div><div style="background:var(--bg-card); border-radius:24px; padding:24px; margin-top:20px;"><textarea id="fullFeedbackMsg" rows="3" style="width:100%; padding:12px;" placeholder="Write your review..."></textarea><input type="number" id="fullFeedbackRating" placeholder="Rating 1-5" style="width:110px; margin-top:8px;"><button class="btn btn-primary" onclick="submitFeedback('fullFeedbackMsg','fullFeedbackRating')">Submit</button></div></div></div>
-<div id="contactView" class="view"><div class="container"><div class="section-title">📞 Contact</div><div style="max-width:600px; margin:0 auto; background:var(--bg-card); padding:28px; border-radius:28px;"><input id="contactName" placeholder="Name"><input id="contactEmail" placeholder="Email" style="margin-top:12px;"><textarea id="contactMsg" rows="4" placeholder="Message" style="margin-top:12px;"></textarea><button class="btn btn-primary" onclick="alert('Message sent. We will reply soon.')">Send</button></div></div></div>
-<div id="cartView" class="view"><div class="container"><div class="section-title">🛒 Your Cart</div><div id="cartItemsContainer"></div><div id="cartSummary" style="background:var(--bg-card); border-radius:24px; padding:24px; margin-top:20px; display:none"><div><span>Subtotal</span><span id="cartSubtotal">MWK 0</span></div><div><span>VAT 16.5%</span><span id="cartTax">MWK 0</span></div><div><span>Shipping (per product fee)</span><span id="cartShipping">MWK 0</span></div><hr><div style="font-weight:700"><span>Total</span><span id="cartTotalAmount">MWK 0</span></div><button class="btn btn-primary" onclick="showView('checkoutView')">Proceed to Checkout</button></div><div id="emptyCartMsg" style="text-align:center; padding:60px 0"><h3>Cart empty</h3></div></div></div>
-<div id="checkoutView" class="view"><div class="container"><div class="section-title">🔒 Checkout</div><div class="checkout-grid" style="display:grid; grid-template-columns:1fr 1.5fr; gap:24px;"><div style="background:var(--bg-card); border-radius:24px; padding:24px;"><h4>Order Summary</h4><div id="checkoutItems"></div><hr><div><span>Subtotal</span><span id="checkoutSubtotal">MWK 0</span></div><div><span>VAT</span><span id="checkoutTax">MWK 0</span></div><div><span>Shipping</span><span id="checkoutShipping">MWK 0</span></div><hr><div><strong>Total</strong><span id="checkoutTotal">MWK 0</span></div></div><div style="background:var(--bg-card); border-radius:24px; padding:24px;"><h4>Shipping Details</h4><select id="checkoutDistrict"><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option></select><input id="checkoutTown" placeholder="Town"><input id="checkoutPhone" placeholder="Phone"><button class="btn btn-primary" onclick="processPayChanguPayment()" style="width:100%; margin-top:16px;">Pay with PayChangu</button></div></div></div></div>
+<div id="contactView" class="view"><div class="container"><div class="section-title">📞 Contact</div><div style="max-width:600px; margin:0 auto; background:var(--bg-card); padding:28px; border-radius:28px;"><input id="contactName" placeholder="Name"><input id="contactEmail" placeholder="Email" style="margin-top:12px;"><textarea id="contactMsg" rows="4" placeholder="Message" style="margin-top:12px;"></textarea><button class="btn btn-primary" onclick="showToast('Message sent! We will reply soon.')">Send</button></div></div></div>
+<div id="cartView" class="view"><div class="container"><div class="section-title">🛒 Your Cart</div><div id="cartItemsContainer"></div><div id="cartSummary" style="background:var(--bg-card); border-radius:24px; padding:24px; margin-top:20px; display:none"><div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span id="cartSubtotal">MWK 0</span></div><div style="display:flex; justify-content:space-between; margin:8px 0;"><span>VAT 16.5%</span><span id="cartTax">MWK 0</span></div><div style="display:flex; justify-content:space-between;"><span>Shipping (per product fee)</span><span id="cartShipping">MWK 0</span></div><hr style="margin:12px 0;"><div style="display:flex; justify-content:space-between; font-weight:700"><span>Total</span><span id="cartTotalAmount">MWK 0</span></div><button class="btn btn-primary" onclick="showView('checkoutView')">Proceed to Checkout</button></div><div id="emptyCartMsg" style="text-align:center; padding:60px 0"><h3>Cart empty</h3></div></div></div>
+<div id="checkoutView" class="view"><div class="container"><div class="section-title">🔒 Checkout</div><div style="display:grid; grid-template-columns:1fr 1.5fr; gap:24px;"><div style="background:var(--bg-card); border-radius:24px; padding:24px;"><h4>Order Summary</h4><div id="checkoutItems"></div><hr><div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span id="checkoutSubtotal">MWK 0</span></div><div style="display:flex; justify-content:space-between; margin:6px 0;"><span>VAT</span><span id="checkoutTax">MWK 0</span></div><div style="display:flex; justify-content:space-between;"><span>Shipping</span><span id="checkoutShipping">MWK 0</span></div><hr><div style="display:flex; justify-content:space-between; font-weight:700;"><strong>Total</strong><span id="checkoutTotal">MWK 0</span></div></div><div style="background:var(--bg-card); border-radius:24px; padding:24px;"><h4>Shipping Details</h4><select id="checkoutDistrict"><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option></select><input id="checkoutTown" placeholder="Town" style="margin-top:12px; width:100%;"><input id="checkoutPhone" placeholder="Phone" style="margin-top:12px; width:100%;"><button class="btn btn-primary" onclick="processPayChanguPayment()" style="width:100%; margin-top:16px;">Pay with PayChangu (Demo)</button></div></div></div></div>
 
 <!-- User Dashboard -->
 <div id="userDashboardView" class="view"><div class="container"><div class="dashboard-grid"><div class="sidebar"><a class="dashboard-tab active" data-tab="user-orders">📋 My Orders</a><a class="dashboard-tab" data-tab="user-profile">👤 Profile</a></div><div class="dashboard-content"><div id="user-orders" class="tab-content active"><div id="userOrdersList"></div></div><div id="user-profile" class="tab-content"><div id="userProfileInfo"></div><button class="btn btn-primary" onclick="editProfile()">Edit Profile</button></div></div></div></div></div>
 
 <!-- Admin Dashboard -->
-<div id="adminDashboardView" class="view"><div class="container"><div class="dashboard-grid"><div class="sidebar"><a class="admin-tab active" data-tab="admin-products">📦 Products</a><a class="admin-tab" data-tab="admin-users">👥 Manage Users (Approve)</a><a class="admin-tab" data-tab="admin-courses">🎓 Courses</a><a class="admin-tab" data-tab="admin-feedback">⭐ Feedback</a><a class="admin-tab" data-tab="admin-orders">📋 Orders</a></div><div class="dashboard-content"><div id="admin-products" class="admin-tab-content active"><h3>Manage Products (Name, Photo, Price, Desc, Condition, Shipping Fee)</h3><button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button><div id="adminProductsList"></div></div><div id="admin-users" class="admin-tab-content"><h3>User Accounts & Approvals</h3><div id="adminUsersList"></div></div><div id="admin-courses" class="admin-tab-content"><h3>Courses</h3><button class="btn btn-primary" onclick="openCourseModal()">+ Add Course</button><div id="adminCoursesList"></div></div><div id="admin-feedback" class="admin-tab-content"><div id="adminFeedbackList"></div></div><div id="admin-orders" class="admin-tab-content"><div id="adminOrdersList"></div></div></div></div></div></div>
+<div id="adminDashboardView" class="view"><div class="container"><div class="dashboard-grid"><div class="sidebar"><a class="admin-tab active" data-tab="admin-products">📦 Products</a><a class="admin-tab" data-tab="admin-users">👥 Manage Users (Approve)</a><a class="admin-tab" data-tab="admin-courses">🎓 Courses</a><a class="admin-tab" data-tab="admin-feedback">⭐ Feedback</a><a class="admin-tab" data-tab="admin-orders">📋 Orders</a></div><div class="dashboard-content"><div id="admin-products" class="admin-tab-content active"><h3>Manage Products</h3><button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button><div id="adminProductsList"></div></div><div id="admin-users" class="admin-tab-content"><h3>User Accounts & Approvals</h3><div id="adminUsersList"></div></div><div id="admin-courses" class="admin-tab-content"><h3>Courses</h3><button class="btn btn-primary" onclick="openCourseModal()">+ Add Course</button><div id="adminCoursesList"></div></div><div id="admin-feedback" class="admin-tab-content"><div id="adminFeedbackList"></div></div><div id="admin-orders" class="admin-tab-content"><div id="adminOrdersList"></div></div></div></div></div></div>
 
 <!-- Modals -->
-<div id="authModal" class="modal"><div class="modal-content"><h3>Sign In / Register</h3><input id="loginEmail" placeholder="Email"><input id="loginPassword" type="password" placeholder="Password"><button class="btn btn-primary" onclick="doLogin()">Sign In</button><hr><h4>Create Account (Pending Admin Approval)</h4><input id="regName" placeholder="Full Name"><input id="regEmail" placeholder="Email"><input id="regPhone" placeholder="Phone"><select id="regDistrict"><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option></select><input id="regPassword" type="password" placeholder="Password"><button class="btn btn-primary" onclick="doRegister()">Join Free</button><button class="btn" onclick="closeModal('authModal')">Close</button></div></div>
-<div id="editProfileModal" class="modal"><div class="modal-content"><h3>Edit Profile</h3><input id="editName"><input id="editEmail"><input id="editPhone"><select id="editDistrict"></select><button class="btn btn-primary" onclick="saveProfile()">Save</button><button class="btn" onclick="closeModal('editProfileModal')">Cancel</button></div></div>
+<div id="authModal" class="modal"><div class="modal-content"><h3>Sign In / Register</h3><input id="loginEmail" placeholder="Email" style="width:100%; margin:8px 0;"><input id="loginPassword" type="password" placeholder="Password" style="width:100%; margin:8px 0;"><button class="btn btn-primary" onclick="doLogin()">Sign In</button><hr style="margin:16px 0;"><h4>Create Account (Pending Admin Approval)</h4><input id="regName" placeholder="Full Name" style="width:100%; margin:8px 0;"><input id="regEmail" placeholder="Email" style="width:100%; margin:8px 0;"><input id="regPhone" placeholder="Phone" style="width:100%; margin:8px 0;"><select id="regDistrict" style="width:100%; margin:8px 0;"><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option></select><input id="regPassword" type="password" placeholder="Password" style="width:100%; margin:8px 0;"><button class="btn btn-primary" onclick="doRegister()">Join Free</button><button class="btn" onclick="closeModal('authModal')">Cancel</button></div></div>
+<div id="editProfileModal" class="modal"><div class="modal-content"><h3>Edit Profile</h3><input id="editName" style="width:100%; margin:8px 0;"><input id="editEmail" style="width:100%; margin:8px 0;"><input id="editPhone" style="width:100%; margin:8px 0;"><select id="editDistrict" style="width:100%; margin:8px 0;"></select><button class="btn btn-primary" onclick="saveProfile()">Save</button><button class="btn" onclick="closeModal('editProfileModal')">Cancel</button></div></div>
 
-<!-- Product Modal with full fields + shipping fee -->
-<div id="productModal" class="modal"><div class="modal-content"><h3 id="productModalTitle">Add / Edit Product</h3><div class="form-group"><label>Product Name *</label><input id="prodName" placeholder="e.g., HP Laptop"></div><div class="form-group"><label>Category *</label><select id="prodCategory"><option>Phone Accessories</option><option>IT Services</option><option>Stationery</option><option>Networking</option><option>Laptops</option><option>Printing</option></select></div><div class="form-group"><label>Price (MWK) *</label><input id="prodPrice" type="number" placeholder="25000"></div><div class="form-group"><label>Stock Quantity *</label><input id="prodStock" type="number" placeholder="50"></div><div class="form-group"><label>Condition *</label><select id="prodCondition"><option value="New">New</option><option value="Used">Used</option><option value="Refurbished">Refurbished</option></select></div><div class="form-group"><label>Brand (optional)</label><input id="prodBrand" placeholder="e.g., HP"></div><div class="form-group"><label>Warranty (optional)</label><input id="prodWarranty" placeholder="e.g., 12 months"></div><div class="form-group"><label>Shipping Fee *</label><select id="prodShippingType" onchange="toggleShippingFee()"><option value="free">Free Shipping (MWK 0)</option><option value="paid">Paid Shipping (fixed fee)</option></select><input id="prodShippingFee" type="number" placeholder="Shipping fee (MWK)" style="margin-top:8px; display:none;"></div><div class="form-group"><label>Product Image</label><input type="file" id="prodImageFile" accept="image/*"><img id="prodImagePreview" class="image-preview" style="display:none;"><input type="hidden" id="prodImageBase64" value=""></div><div class="form-group"><label>Detailed Description</label><textarea id="prodDesc" rows="4" placeholder="Full specifications..."></textarea></div><button class="btn btn-primary" onclick="saveProduct()">Save Product</button><button class="btn" onclick="closeModal('productModal')">Cancel</button></div></div>
+<!-- Product Modal with LOCAL IMAGE UPLOAD & EDIT SUPPORT -->
+<div id="productModal" class="modal"><div class="modal-content"><h3 id="productModalTitle">Add / Edit Product</h3><div class="form-group"><label>Product Name</label><input id="prodName" placeholder="e.g., HP Laptop"></div><div class="form-group"><label>Category</label><select id="prodCategory"><option>Laptops</option><option>IT Services</option><option>Stationery</option><option>Phone Accessories</option><option>Networking</option></select></div><div class="form-group"><label>Price (MWK)</label><input id="prodPrice" type="number"></div><div class="form-group"><label>Stock</label><input id="prodStock" type="number"></div><div class="form-group"><label>Condition</label><select id="prodCondition"><option>New</option><option>Used</option><option>Refurbished</option></select></div><div class="form-group"><label>Shipping Fee Type</label><select id="prodShippingType"><option value="free">Free Shipping</option><option value="paid">Paid (Fix)</option></select><input id="prodShippingFee" type="number" placeholder="Shipping fee MWK" style="margin-top:8px;"></div>
+<div class="form-group"><label>Product Image (Upload from computer)</label><input type="file" id="prodImageFile" accept="image/*"><img id="prodImagePreview" class="image-preview" style="display:none;"><input type="hidden" id="prodImageBase64" value=""></div>
+<div class="form-group"><label>Description</label><textarea id="prodDesc" rows="3"></textarea></div><button class="btn btn-primary" onclick="saveProduct()">Save Product</button><button class="btn" onclick="closeModal('productModal')">Cancel</button></div></div>
 
 <div id="courseModal" class="modal"><div class="modal-content"><h3>Course</h3><input id="courseName" placeholder="Name"><input id="courseDuration" placeholder="Duration"><input id="courseFee" placeholder="Fee MWK"><button class="btn btn-primary" onclick="saveCourse()">Save</button><button class="btn" onclick="closeModal('courseModal')">Cancel</button></div></div>
 
 <script>
-    // Data structures
-    let products = [], courses = [], feedbacks = [], orders = [], cart = [], currentUser = null;
-    function saveAll() { localStorage.setItem('chig_products', JSON.stringify(products)); localStorage.setItem('chig_courses', JSON.stringify(courses)); localStorage.setItem('chig_feedbacks', JSON.stringify(feedbacks)); localStorage.setItem('chig_orders', JSON.stringify(orders)); localStorage.setItem('chig_cart', JSON.stringify(cart)); }
-    function loadData() {
+    // DATABASE (full persistent)
+    let products = [], courses = [], feedbacks = [], orders = [], cart = [], users = [];
+    let currentUser = null;
+    
+    function saveAllToLocal() { 
+        localStorage.setItem('chig_products', JSON.stringify(products)); 
+        localStorage.setItem('chig_courses', JSON.stringify(courses)); 
+        localStorage.setItem('chig_feedbacks', JSON.stringify(feedbacks)); 
+        localStorage.setItem('chig_orders', JSON.stringify(orders)); 
+        localStorage.setItem('chig_cart', JSON.stringify(cart)); 
+        localStorage.setItem('chig_users', JSON.stringify(users)); 
+    }
+    
+    function ensureAdminExists() {
+        let adminExists = users.some(u => u.email.toLowerCase() === 'admin@chig.com');
+        if (!adminExists) {
+            users.push({
+                id: 1,
+                name: "Admin User",
+                email: "admin@chig.com",
+                password: "admin123",
+                role: "admin",
+                approved: true,
+                phone: "+265",
+                district: "Lilongwe"
+            });
+        } else {
+            let admin = users.find(u => u.email.toLowerCase() === 'admin@chig.com');
+            if (admin) {
+                admin.password = "admin123";
+                admin.role = "admin";
+                admin.approved = true;
+            }
+        }
+    }
+    
+    function loadFullDatabase() {
         products = JSON.parse(localStorage.getItem('chig_products') || '[]');
-        if(products.length===0) products = [
-            { id:1, name:"HP Pavilion Laptop", category:"Laptops", price:450000, stock:10, condition:"New", brand:"HP", warranty:"24 months", shippingType:"paid", shippingFee:5000, image:"https://picsum.photos/id/0/300/200", desc:"Intel Core i7, 16GB RAM", freeShipping:false },
-            { id:2, name:"Enterprise Wi-Fi Setup", category:"IT Services", price:85000, stock:999, condition:"New", brand:"Cisco", warranty:"6 months", shippingType:"free", shippingFee:0, image:"https://picsum.photos/id/18/300/200", desc:"Full site survey", freeShipping:true },
-            { id:3, name:"A4 Copy Paper (5 reams)", category:"Stationery", price:25000, stock:200, condition:"New", brand:"Double A", warranty:"N/A", shippingType:"paid", shippingFee:2500, image:"https://picsum.photos/id/11/300/200", desc:"80gsm", freeShipping:false }
+        if(products.length === 0) products = [
+            { id:1, name:"HP Pavilion Laptop", category:"Laptops", price:450000, stock:5, condition:"New", shippingType:"paid", shippingFee:5000, image:"https://picsum.photos/id/0/300/200", desc:"Core i7 16GB RAM, 512GB SSD" },
+            { id:2, name:"Cisco Router Setup", category:"IT Services", price:85000, stock:999, condition:"New", shippingType:"free", shippingFee:0, image:"https://picsum.photos/id/18/300/200", desc:"Professional configuration & installation" },
+            { id:3, name:"A4 Copy Paper 5 Reams", category:"Stationery", price:25000, stock:200, condition:"New", shippingType:"paid", shippingFee:2500, image:"https://picsum.photos/id/11/300/200", desc:"80gsm high quality paper" },
+            { id:4, name:"Server Maintenance", category:"IT Services", price:120000, stock:10, condition:"New", shippingType:"free", shippingFee:0, image:"https://picsum.photos/id/2/300/200", desc:"Monthly server maintenance contract" }
         ];
         courses = JSON.parse(localStorage.getItem('chig_courses') || '[]');
-        if(!courses.length) courses = [{ id:101, name:"Full Stack Web Dev", duration:"12 weeks", fee:150000 }];
+        if(courses.length === 0) courses = [{ id:101, name:"Full Stack Web Dev", duration:"12 weeks", fee:150000 }, { id:102, name:"Cybersecurity Essentials", duration:"8 weeks", fee:120000 }];
         feedbacks = JSON.parse(localStorage.getItem('chig_feedbacks') || '[]');
         orders = JSON.parse(localStorage.getItem('chig_orders') || '[]');
         cart = JSON.parse(localStorage.getItem('chig_cart') || '[]');
-        saveAll();
+        users = JSON.parse(localStorage.getItem('chig_users') || '[]');
+        ensureAdminExists();
+        saveAllToLocal();
     }
-    function calcShipping() { return cart.reduce((sum, item) => sum + (item.shippingType === 'free' ? 0 : (item.shippingFee || 0) * item.quantity), 0); }
-    function updateCartUI() { document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.quantity,0); renderCartPage(); }
-    function addToCart(product, qty=1){ let existing = cart.find(i=>i.id===product.id); if(existing) existing.quantity+=qty; else cart.push({...product, quantity:qty}); saveAll(); updateCartUI(); showToast("Added to cart"); }
-    function removeCartItem(idx){ cart.splice(idx,1); saveAll(); updateCartUI(); renderHome(); renderMarketplace(); }
-    function getCartTotal() { return cart.reduce((s,i)=>s+i.price*i.quantity,0); }
-    function renderCartPage(){ let container = document.getElementById('cartItemsContainer'); if(cart.length===0){ document.getElementById('emptyCartMsg').style.display='block'; document.getElementById('cartSummary').style.display='none'; } else { document.getElementById('emptyCartMsg').style.display='none'; document.getElementById('cartSummary').style.display='block'; container.innerHTML = cart.map((item,idx)=>`<div class="card" style="display:flex;"><img src="${item.image}" width="60" height="60"><div><strong>${item.name}</strong><br>MWK ${item.price} x${item.quantity}<br>Shipping: ${item.shippingType==='free'?'Free':`MWK ${item.shippingFee}`}</div><button onclick="removeCartItem(${idx})">Remove</button></div>`).join(''); let subtotal = getCartTotal(); let tax = subtotal * 0.165; let shipping = calcShipping(); let total = subtotal+tax+shipping; document.getElementById('cartSubtotal').innerText = `MWK ${subtotal.toLocaleString()}`; document.getElementById('cartTax').innerText = `MWK ${tax.toLocaleString()}`; document.getElementById('cartShipping').innerText = `MWK ${shipping.toLocaleString()}`; document.getElementById('cartTotalAmount').innerText = `MWK ${total.toLocaleString()}`; } }
-    function renderCheckoutSummary(){ let subtotal = getCartTotal(); let tax = subtotal*0.165; let shipping = calcShipping(); let total = subtotal+tax+shipping; document.getElementById('checkoutSubtotal').innerText=`MWK ${subtotal.toLocaleString()}`; document.getElementById('checkoutTax').innerText=`MWK ${tax.toLocaleString()}`; document.getElementById('checkoutShipping').innerText=`MWK ${shipping.toLocaleString()}`; document.getElementById('checkoutTotal').innerText=`MWK ${total.toLocaleString()}`; document.getElementById('checkoutItems').innerHTML = cart.map(i=>`<div>${i.name} x${i.quantity} = MWK ${(i.price*i.quantity).toLocaleString()}</div>`).join(''); }
-    function processPayChanguPayment(){ if(!currentUser){ openAuthModal(); return; } if(cart.length===0) return alert("Cart empty"); let total = getCartTotal() + (getCartTotal()*0.165) + calcShipping(); let tx_ref = "CHIG"+Date.now(); let order = { id: tx_ref, userId: currentUser.id, userName: currentUser.name, items: cart.slice(), total: total, status: "Pending", date: new Date().toISOString() }; orders.push(order); saveAll(); let payLink = `https://pay.paychangu.com/SC-SJGN4D?amount=${total}&email=${encodeURIComponent(currentUser.email)}&name=${encodeURIComponent(currentUser.name)}&tx_ref=${tx_ref}`; window.location.href = payLink; }
-    // User auth with approval
-    function loadUsers(){ let u = localStorage.getItem('chig_users'); if(!u){ let def = [{ id:1, name:"Admin CHIG", email:"admin@chig.com", phone:"+265888", district:"Lilongwe", password:btoa("admin123"), isAdmin:true, approved:true }]; localStorage.setItem('chig_users', JSON.stringify(def)); return def; } return JSON.parse(u); }
-    function saveUsers(users){ localStorage.setItem('chig_users', JSON.stringify(users)); }
-    function doLogin(){ let email = document.getElementById('loginEmail').value; let pwd = document.getElementById('loginPassword').value; let users = loadUsers(); let user = users.find(u=>u.email===email && u.password===btoa(pwd)); if(user && !user.approved){ alert("Your account is pending admin approval."); return; } if(user){ currentUser = { ...user, password:undefined }; sessionStorage.setItem('chig_user', JSON.stringify(currentUser)); updateAuthUI(); closeModal('authModal'); renderHome(); showView('homeView'); showToast("Login success"); } else alert("Invalid credentials"); }
-    function doRegister(){ let users = loadUsers(); if(users.find(u=>u.email===document.getElementById('regEmail').value)) return alert("Email exists"); let newUser = { id:Date.now(), name:document.getElementById('regName').value, email:document.getElementById('regEmail').value, phone:document.getElementById('regPhone').value, district:document.getElementById('regDistrict').value, password:btoa(document.getElementById('regPassword').value), isAdmin:false, approved:false }; users.push(newUser); saveUsers(users); alert("Registration successful! Awaiting admin approval."); closeModal('authModal'); }
-    function logout(){ currentUser=null; sessionStorage.removeItem('chig_user'); location.reload(); }
-    function updateAuthUI(){ let logged=!!currentUser; document.getElementById('navLoginBtn').style.display=logged?'none':'inline-block'; document.getElementById('navRegisterBtn').style.display=logged?'none':'inline-block'; document.getElementById('navDashboardBtn').style.display=logged?'inline-block':'none'; document.getElementById('navLogoutBtn').style.display=logged?'inline-block':'none'; if(logged && currentUser.isAdmin) document.getElementById('navDashboardBtn').innerHTML='<i class="fas fa-shield-alt"></i> Admin'; else if(logged) document.getElementById('navDashboardBtn').innerHTML='<i class="fas fa-user"></i> Dashboard'; }
-    function checkAuth(){ let s = sessionStorage.getItem('chig_user'); if(s){ currentUser=JSON.parse(s); return true; } return false; }
-
-    // Render product card with shipping badge
-    function renderProductCard(p){
-        let shipBadge = (p.shippingType === 'free') ? '<span class="badge free-ship">📦 Free Shipping</span>' : `<span class="badge">🚚 Shipping: MWK ${p.shippingFee}</span>`;
-        let conditionBadge = `<span class="badge" style="background:#6c757d;">${p.condition || 'New'}</span>`;
-        return `<div class="card"><img src="${p.image}" class="card-img" onerror="this.src='https://picsum.photos/id/20/300/200'"><h4>${p.name}</h4><div style="font-weight:700; color:var(--primary);">MWK ${p.price.toLocaleString()}</div><div>${conditionBadge} ${shipBadge}</div><div class="shipping-note" style="font-size:0.7rem;">${p.brand ? p.brand : ''} | ${p.category}</div><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&#39;")},1)'>Add to Cart</button><button class="btn btn-secondary btn-sm" onclick='showProductDetails(${p.id})'>Details</button></div>`;
-    }
-    function showProductDetails(id){ let p = products.find(p=>p.id===id); alert(`🔍 ${p.name}\n💰 Price: MWK ${p.price}\n📦 Condition: ${p.condition}\n🚚 Shipping: ${p.shippingType==='free'?'Free':`MWK ${p.shippingFee}`}\n📝 ${p.desc}`); }
-    function renderHome(){ document.getElementById('featuredGrid').innerHTML = products.slice(0,4).map(p=>renderProductCard(p)).join(''); document.getElementById('servicesHomeGrid').innerHTML = products.filter(p=>p.category==='IT Services').slice(0,3).map(p=>renderProductCard(p)).join(''); let fb = [...feedbacks].reverse().slice(0,4); document.getElementById('feedbackHomeList').innerHTML = fb.map(f=>`<div style="background:var(--bg-card); border-radius:16px; padding:12px;"><strong>${f.userName}</strong> ⭐${f.rating}<br>${f.message}</div>`).join(''); }
-    function renderMarketplace(){ let cat = document.getElementById('filterCategory').value; let min = parseInt(document.getElementById('minPrice').value)||0; let max = parseInt(document.getElementById('maxPrice').value)||Infinity; let cond = document.getElementById('filterCondition').value; let search = document.getElementById('marketSearch').value.toLowerCase(); let filtered = products.filter(p => (cat==='all'||p.category===cat) && p.price>=min && p.price<=max && (cond==='all'||p.condition===cond) && (search===''||p.name.toLowerCase().includes(search))); document.getElementById('marketplaceGrid').innerHTML = filtered.map(p=>renderProductCard(p)).join(''); }
-    function renderServicesFull(){ document.getElementById('servicesFullGrid').innerHTML = products.filter(p=>p.category==='IT Services').map(p=>renderProductCard(p)).join(''); }
-    function renderTrainingGrid(){ document.getElementById('trainingGrid').innerHTML = courses.map(c=>`<div class="card"><h4>${c.name}</h4><p>${c.duration} | MWK ${c.fee}</p><button class="btn btn-primary" onclick="alert('Contact us')">Enroll</button></div>`).join(''); }
-    function renderPortfolio(){ let extra = [{name:"ICT Notes Bundle", category:"Notes", price:8000}]; let all = [...products.filter(p=>p.category==='Stationery'), ...extra]; document.getElementById('portfolioGrid').innerHTML = all.map(i=>`<div class="card"><h4>${i.name}</h4><p>${i.category}</p><div>MWK ${i.price||0}</div></div>`).join(''); }
-    function renderFeedbackFull(){ document.getElementById('feedbackFullList').innerHTML = [...feedbacks].reverse().map(f=>`<div style="background:var(--bg-card); border-radius:16px; padding:12px; margin-bottom:12px;"><strong>${f.userName}</strong> ⭐${f.rating}<br>${f.message}</div>`).join(''); }
-    function submitFeedback(msgId,ratingId){ if(!currentUser){ openAuthModal(); return; } let msg=document.getElementById(msgId).value.trim(); let r=parseInt(document.getElementById(ratingId).value); if(!msg || r<1||r>5) return; feedbacks.push({ id:Date.now(), userId:currentUser.id, userName:currentUser.name, message:msg, rating:r }); saveAll(); alert("Thank you!"); document.getElementById(msgId).value=''; document.getElementById(ratingId).value=''; renderHome(); renderFeedbackFull(); }
-    // Admin product management with shipping fee
-    let editingProductId = null;
-    function toggleShippingFee(){ let type = document.getElementById('prodShippingType').value; let feeField = document.getElementById('prodShippingFee'); feeField.style.display = type === 'paid' ? 'block' : 'none'; }
-    function renderAdminProducts(){ document.getElementById('adminProductsList').innerHTML = products.map(p=>`<div style="border-bottom:1px solid var(--border); padding:10px;"><img src="${p.image}" width="50" height="50"><strong>${p.name}</strong> | ${p.condition} | Shipping: ${p.shippingType==='free'?'Free':`MWK ${p.shippingFee}`}<br><button class="btn btn-sm" onclick="editProduct(${p.id})">Edit</button> <button class="btn btn-sm" onclick="deleteProduct(${p.id})">Delete</button></div>`).join(''); }
-    function editProduct(id){ let p = products.find(p=>p.id===id); if(!p) return; document.getElementById('prodName').value = p.name; document.getElementById('prodCategory').value = p.category; document.getElementById('prodPrice').value = p.price; document.getElementById('prodStock').value = p.stock; document.getElementById('prodCondition').value = p.condition; document.getElementById('prodBrand').value = p.brand || ''; document.getElementById('prodWarranty').value = p.warranty || ''; document.getElementById('prodDesc').value = p.desc; document.getElementById('prodShippingType').value = p.shippingType; document.getElementById('prodShippingFee').value = p.shippingFee || 0; toggleShippingFee(); document.getElementById('prodImagePreview').src = p.image; document.getElementById('prodImagePreview').style.display = 'block'; document.getElementById('prodImageBase64').value = p.image; editingProductId = id; document.getElementById('productModal').style.display = 'flex'; }
-    function deleteProduct(id){ products=products.filter(p=>p.id!==id); saveAll(); renderAdminProducts(); renderHome(); renderMarketplace(); }
-    function openProductModal(){ editingProductId = null; document.getElementById('prodName').value=''; document.getElementById('prodCategory').value='Phone Accessories'; document.getElementById('prodPrice').value=''; document.getElementById('prodStock').value=''; document.getElementById('prodCondition').value='New'; document.getElementById('prodBrand').value=''; document.getElementById('prodWarranty').value=''; document.getElementById('prodDesc').value=''; document.getElementById('prodShippingType').value='free'; document.getElementById('prodShippingFee').style.display='none'; document.getElementById('prodImagePreview').style.display='none'; document.getElementById('prodImageBase64').value=''; document.getElementById('prodImageFile').value=''; document.getElementById('productModal').style.display='flex'; }
-    document.getElementById('prodImageFile')?.addEventListener('change', function(e) { let file = e.target.files[0]; if(file){ let reader = new FileReader(); reader.onload = function(ev) { document.getElementById('prodImagePreview').src = ev.target.result; document.getElementById('prodImagePreview').style.display = 'block'; document.getElementById('prodImageBase64').value = ev.target.result; }; reader.readAsDataURL(file); } });
-    function saveProduct(){ let name = document.getElementById('prodName').value; if(!name) return alert("Product name required"); let image = document.getElementById('prodImageBase64').value; if(!image) image = "https://picsum.photos/id/20/300/200"; let shippingType = document.getElementById('prodShippingType').value; let shippingFee = shippingType === 'paid' ? parseInt(document.getElementById('prodShippingFee').value) || 0 : 0; let newProduct = { id: editingProductId || Date.now(), name, category: document.getElementById('prodCategory').value, price: parseInt(document.getElementById('prodPrice').value), stock: parseInt(document.getElementById('prodStock').value), condition: document.getElementById('prodCondition').value, brand: document.getElementById('prodBrand').value, warranty: document.getElementById('prodWarranty').value, image, desc: document.getElementById('prodDesc').value, shippingType, shippingFee, freeShipping: shippingType==='free' }; if(editingProductId){ let idx = products.findIndex(p=>p.id===editingProductId); if(idx!==-1) products[idx] = newProduct; } else products.push(newProduct); saveAll(); closeModal('productModal'); renderAdminProducts(); renderHome(); renderMarketplace(); }
-    function renderAdminUsers(){ let users = loadUsers(); document.getElementById('adminUsersList').innerHTML = users.map(u=>`<div style="border-bottom:1px solid var(--border); padding:10px;"><strong>${u.name}</strong> (${u.email}) | Approved: ${u.approved ? '✅ Yes' : '⏳ Pending'} | Admin: ${u.isAdmin}<br><button class="btn btn-sm" onclick="toggleUserApproval(${u.id})">Toggle Approval</button> <button class="btn btn-sm" onclick="toggleAdmin(${u.id})">Toggle Admin</button></div>`).join(''); }
-    function toggleUserApproval(id){ let users = loadUsers(); let idx = users.findIndex(u=>u.id===id); if(idx!==-1){ users[idx].approved = !users[idx].approved; saveUsers(users); renderAdminUsers(); showToast(`User ${users[idx].approved ? 'approved' : 'disapproved'}`); } }
-    function toggleAdmin(id){ let users = loadUsers(); let idx = users.findIndex(u=>u.id===id); if(idx!==-1){ users[idx].isAdmin = !users[idx].isAdmin; saveUsers(users); renderAdminUsers(); } }
-    function renderAdminCourses(){ document.getElementById('adminCoursesList').innerHTML = courses.map(c=>`<div>${c.name} <button onclick="deleteCourse(${c.id})">Del</button></div>`).join(''); }
-    function deleteCourse(id){ courses=courses.filter(c=>c.id!==id); saveAll(); renderAdminCourses(); renderTrainingGrid(); }
-    function openCourseModal(){ document.getElementById('courseModal').style.display='flex'; }
-    function saveCourse(){ courses.push({ id:Date.now(), name:document.getElementById('courseName').value, duration:document.getElementById('courseDuration').value, fee:parseInt(document.getElementById('courseFee').value) }); saveAll(); closeModal('courseModal'); renderAdminCourses(); renderTrainingGrid(); }
-    function renderAdminFeedback(){ document.getElementById('adminFeedbackList').innerHTML = feedbacks.map(f=>`<div>${f.userName} ⭐${f.rating} <button onclick="deleteFeedback(${f.id})">🗑️</button></div>`).join(''); }
-    function deleteFeedback(id){ feedbacks=feedbacks.filter(f=>f.id!==id); saveAll(); renderAdminFeedback(); renderHome(); renderFeedbackFull(); }
-    function renderAdminOrders(){ document.getElementById('adminOrdersList').innerHTML = orders.map(o=>`<div>Order #${o.id} | ${o.userName} | MWK ${o.total}</div>`).join(''); }
-    function editProfile(){ document.getElementById('editName').value=currentUser.name; document.getElementById('editEmail').value=currentUser.email; document.getElementById('editPhone').value=currentUser.phone||''; document.getElementById('editDistrict').value=currentUser.district||''; document.getElementById('editProfileModal').style.display='flex'; }
-    function saveProfile(){ let users=loadUsers(); let idx=users.findIndex(u=>u.id===currentUser.id); if(idx!==-1){ users[idx].name=document.getElementById('editName').value; users[idx].email=document.getElementById('editEmail').value; users[idx].phone=document.getElementById('editPhone').value; users[idx].district=document.getElementById('editDistrict').value; saveUsers(users); currentUser={...users[idx],password:undefined}; sessionStorage.setItem('chig_user', JSON.stringify(currentUser)); alert("Profile updated"); closeModal('editProfileModal'); renderDashboardData(); } }
-    function goToDashboard(){ if(!currentUser) return; if(currentUser.isAdmin) showView('adminDashboardView'); else showView('userDashboardView'); renderDashboardData(); }
-    function renderDashboardData(){ if(!currentUser) return; if(!currentUser.isAdmin){ let myOrders = orders.filter(o=>o.userId===currentUser.id); document.getElementById('userOrdersList').innerHTML = myOrders.map(o=>`<div>Order #${o.id} - MWK ${o.total}</div>`).join(''); document.getElementById('userProfileInfo').innerHTML = `<p>${currentUser.name}<br>${currentUser.email}<br>District: ${currentUser.district}</p>`; } else { renderAdminProducts(); renderAdminUsers(); renderAdminCourses(); renderAdminFeedback(); renderAdminOrders(); } }
-    function showView(viewId){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById(viewId).classList.add('active'); if(viewId==='checkoutView') renderCheckoutSummary(); if(viewId==='cartView') renderCartPage(); if(viewId==='userDashboardView') renderDashboardData(); if(viewId==='adminDashboardView') renderDashboardData(); if(viewId==='portfolioView') renderPortfolio(); if(viewId==='servicesView') renderServicesFull(); if(viewId==='trainingView') renderTrainingGrid(); if(viewId==='feedbackView') renderFeedbackFull(); if(viewId==='marketplaceView') renderMarketplace(); window.scrollTo(0,0); }
-    function openAuthModal(){ document.getElementById('authModal').style.display='flex'; }
+    
+    function showToast(msg) { let t = document.createElement('div'); t.className='toast'; t.innerText=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2500); }
     function closeModal(id){ document.getElementById(id).style.display='none'; }
-    function showToast(msg){ let t=document.createElement('div'); t.className='toast'; t.innerText=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2500); }
-    // Theme & init
-    function toggleTheme(){ document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark')?'dark':'light'); }
-    function loadTheme(){ if(localStorage.getItem('theme')==='dark') document.body.classList.add('dark'); }
-    loadData(); checkAuth(); updateAuthUI(); renderHome(); renderMarketplace(); renderServicesFull(); renderTrainingGrid(); renderPortfolio(); renderFeedbackFull(); renderCartPage(); loadTheme();
-    let cats = [...new Set(products.map(p=>p.category))]; cats.forEach(c=>{ let opt=document.createElement('option'); opt.value=c; opt.text=c; document.getElementById('filterCategory').appendChild(opt); });
-    window.addToCart=addToCart; window.removeCartItem=removeCartItem; window.showView=showView; window.openAuthModal=openAuthModal; window.closeModal=closeModal; window.doLogin=doLogin; window.doRegister=doRegister; window.logout=logout; window.goToDashboard=goToDashboard; window.editProfile=editProfile; window.saveProfile=saveProfile; window.processPayChanguPayment=processPayChanguPayment; window.submitFeedback=submitFeedback; window.openProductModal=openProductModal; window.saveProduct=saveProduct; window.openCourseModal=openCourseModal; window.saveCourse=saveCourse; window.deleteProduct=deleteProduct; window.deleteCourse=deleteCourse; window.deleteFeedback=deleteFeedback; window.toggleUserApproval=toggleUserApproval; window.toggleAdmin=toggleAdmin; window.editProduct=editProduct; window.showProductDetails=showProductDetails; window.toggleShippingFee=toggleShippingFee;
-    document.querySelectorAll('.dashboard-tab').forEach(t=>t.addEventListener('click',function(){ let tab=this.dataset.tab; document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active')); document.getElementById(tab).classList.add('active'); }));
-    document.querySelectorAll('.admin-tab').forEach(t=>t.addEventListener('click',function(){ let tab=this.dataset.tab; document.querySelectorAll('.admin-tab-content').forEach(c=>c.classList.remove('active')); document.getElementById(`admin-${tab}`).classList.add('active'); if(tab==='products') renderAdminProducts(); if(tab==='users') renderAdminUsers(); if(tab==='courses') renderAdminCourses(); if(tab==='feedback') renderAdminFeedback(); if(tab==='orders') renderAdminOrders(); }));
+    function openAuthModal(){ document.getElementById('authModal').style.display='flex'; }
+    function showView(viewId) { document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById(viewId).classList.add('active'); renderHome(); renderMarketplace(); renderServicesFull(); renderTraining(); renderPortfolio(); renderAdminIfNeeded(); }
+    function goToDashboard() { if(currentUser?.role === 'admin') showView('adminDashboardView'); else showView('userDashboardView'); renderUserDashboard(); renderAdminIfNeeded(); }
+    
+    function doLogin() { 
+        let email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        let pwd = document.getElementById('loginPassword').value;
+        let user = users.find(u=>u.email.toLowerCase() === email && u.password === pwd);
+        if(!user){ showToast("Invalid credentials"); return; } 
+        if(!user.approved && user.role !== 'admin'){ showToast("Account pending admin approval"); return; } 
+        currentUser = user; 
+        localStorage.setItem('chig_currentUser', JSON.stringify(currentUser)); 
+        updateUIForUser(); 
+        closeModal('authModal'); 
+        showToast(`Welcome ${user.name}`); 
+        goToDashboard(); 
+    }
+    function doRegister() { 
+        let name = document.getElementById('regName').value; 
+        let email = document.getElementById('regEmail').value.trim().toLowerCase(); 
+        let phone = document.getElementById('regPhone').value; 
+        let district = document.getElementById('regDistrict').value; 
+        let pwd = document.getElementById('regPassword').value; 
+        if(users.find(u=>u.email.toLowerCase() === email)){ showToast("Email exists"); return; } 
+        let newUser = { id:Date.now(), name, email, phone, district, password:pwd, role:"customer", approved:false }; 
+        users.push(newUser); 
+        saveAllToLocal(); 
+        showToast("Registered! Await admin approval."); 
+        closeModal('authModal'); 
+    }
+    function logout() { currentUser=null; localStorage.removeItem('chig_currentUser'); updateUIForUser(); showView('homeView'); showToast("Logged out"); }
+    function updateUIForUser() { 
+        let isLogged = !!currentUser; 
+        document.getElementById('navLoginBtn').style.display = isLogged ? 'none' : 'inline-block'; 
+        document.getElementById('navRegisterBtn').style.display = isLogged ? 'none' : 'inline-block'; 
+        document.getElementById('navDashboardBtn').style.display = isLogged ? 'inline-block' : 'none'; 
+        document.getElementById('navLogoutBtn').style.display = isLogged ? 'inline-block' : 'none'; 
+        if(isLogged) document.getElementById('navDashboardBtn').innerHTML = `<i class="fas fa-tachometer-alt"></i> ${currentUser.role === 'admin' ? 'Admin' : 'Dashboard'}`; 
+        else document.getElementById('navDashboardBtn').style.display = 'none'; 
+    }
+    function editProfile() { 
+        let m = document.getElementById('editProfileModal'); 
+        document.getElementById('editName').value = currentUser.name; 
+        document.getElementById('editEmail').value = currentUser.email; 
+        document.getElementById('editPhone').value = currentUser.phone || ''; 
+        let sel = document.getElementById('editDistrict'); 
+        sel.innerHTML = '<option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option>'; 
+        sel.value = currentUser.district || 'Lilongwe'; 
+        m.style.display='flex'; 
+    }
+    function saveProfile() { 
+        currentUser.name = document.getElementById('editName').value; 
+        currentUser.email = document.getElementById('editEmail').value; 
+        currentUser.phone = document.getElementById('editPhone').value; 
+        currentUser.district = document.getElementById('editDistrict').value; 
+        let idx = users.findIndex(u=>u.id===currentUser.id); 
+        users[idx] = currentUser; 
+        saveAllToLocal(); 
+        localStorage.setItem('chig_currentUser', JSON.stringify(currentUser)); 
+        closeModal('editProfileModal'); 
+        showToast("Profile updated"); 
+        renderUserDashboard(); 
+    }
+    
+    function addToCart(prod, qty=1){ let existing = cart.find(i=>i.id===prod.id); if(existing) existing.quantity += qty; else cart.push({...prod, quantity:qty}); saveAllToLocal(); updateCartUI(); showToast("Added to cart"); }
+    function updateCartUI(){ document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.quantity,0); renderCartPage(); }
+    function removeCartItem(idx){ cart.splice(idx,1); saveAllToLocal(); updateCartUI(); renderMarketplace(); }
+    function renderCartPage(){ let container = document.getElementById('cartItemsContainer'); if(!container) return; if(cart.length===0){ document.getElementById('emptyCartMsg').style.display='block'; document.getElementById('cartSummary').style.display='none'; container.innerHTML=''; return; } document.getElementById('emptyCartMsg').style.display='none'; document.getElementById('cartSummary').style.display='block'; container.innerHTML = cart.map((item,i)=>`<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:12px;"><div><strong>${item.name}</strong> x${item.quantity} <br>MWK ${item.price}</div><div>MWK ${item.price*item.quantity}<button class="btn btn-sm" onclick="removeCartItem(${i})">Remove</button></div></div>`).join(''); let subtotal = cart.reduce((s,i)=>s+i.price*i.quantity,0); let vat = subtotal*0.165; let shipping = cart.reduce((s,i)=>s+(i.shippingType==='free'?0:(i.shippingFee||0)*i.quantity),0); document.getElementById('cartSubtotal').innerText = `MWK ${subtotal.toFixed(0)}`; document.getElementById('cartTax').innerText = `MWK ${vat.toFixed(0)}`; document.getElementById('cartShipping').innerText = `MWK ${shipping.toFixed(0)}`; document.getElementById('cartTotalAmount').innerText = `MWK ${(subtotal+vat+shipping).toFixed(0)}`; }
+    
+    function getImageSrc(product) {
+        if(!product.image) return "https://picsum.photos/300/200";
+        if(product.image.startsWith('data:image')) return product.image;
+        return product.image;
+    }
+    
+    function renderHome(){ 
+        let featured = products.slice(0,4); 
+        let grid = document.getElementById('featuredGrid'); 
+        if(grid) grid.innerHTML = featured.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>MWK ${p.price}</p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Add to Cart</button></div>`).join(''); 
+        let services = products.filter(p=>p.category==='IT Services').slice(0,2); 
+        let servicesDiv = document.getElementById('servicesHomeGrid'); 
+        if(servicesDiv) servicesDiv.innerHTML = services.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>${p.desc}</p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Book</button></div>`).join(''); 
+        let fbDiv = document.getElementById('feedbackHomeList'); 
+        if(fbDiv) fbDiv.innerHTML = feedbacks.slice(-3).map(f=>`<div class="card"><i class="fas fa-star" style="color:gold;"></i> ${f.rating}/5 - ${f.message.substring(0,80)}</div>`).join(''); 
+    }
+    
+    function renderMarketplace(){ 
+        let categoryFilter = document.getElementById('filterCategory')?.value||'all'; 
+        let minP = parseFloat(document.getElementById('minPrice')?.value)||0; 
+        let maxP = parseFloat(document.getElementById('maxPrice')?.value)||Infinity; 
+        let cond = document.getElementById('filterCondition')?.value||'all'; 
+        let search = document.getElementById('marketSearch')?.value.toLowerCase()||''; 
+        let filtered = products.filter(p=>(categoryFilter==='all'||p.category===categoryFilter) && p.price>=minP && p.price<=maxP && (cond==='all'||p.condition===cond) && (p.name.toLowerCase().includes(search)||p.desc?.toLowerCase().includes(search))); 
+        let gridDiv = document.getElementById('marketplaceGrid'); 
+        if(gridDiv) gridDiv.innerHTML = filtered.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>MWK ${p.price} | ${p.condition}</p><span class="badge ${p.shippingType==='free'?'free-ship':''}">${p.shippingType==='free'?'🚚 Free Ship':`Ship MWK ${p.shippingFee}`}</span><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Add to Cart</button></div>`).join(''); 
+    }
+    
+    function renderServicesFull(){
+        let services = products.filter(p=>p.category === 'IT Services');
+        let grid = document.getElementById('servicesFullGrid');
+        if(grid) grid.innerHTML = services.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>${p.desc}</p><p><strong>MWK ${p.price}</strong></p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Book Service</button></div>`).join('');
+    }
+    
+    function renderTraining(){
+        let grid = document.getElementById('trainingGrid');
+        if(grid) grid.innerHTML = courses.map(c=>`<div class="card"><h4>${c.name}</h4><p>Duration: ${c.duration}</p><p>Fee: MWK ${c.fee}</p><button class="btn btn-primary btn-sm" onclick='showToast("Enrollment demo: Please contact admin")'>Enroll</button></div>`).join('');
+    }
+    
+    function renderPortfolio(){
+        let stationery = products.filter(p=>p.category === 'Stationery' || p.category === 'Phone Accessories' || p.category === 'Networking');
+        let grid = document.getElementById('portfolioGrid');
+        if(grid) grid.innerHTML = stationery.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>MWK ${p.price}</p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Buy Now</button></div>`).join('');
+    }
+    
+    function renderAdminIfNeeded(){ 
+        if(currentUser?.role !== 'admin') return; 
+        let prodList = document.getElementById('adminProductsList'); 
+        if(prodList) prodList.innerHTML = products.map(p=>`<div class="admin-product-item"><img class="admin-product-img" src="${getImageSrc(p)}"><div style="flex:1"><strong>${p.name}</strong> | MWK ${p.price} | Stock:${p.stock} | Ship: ${p.shippingType==='free'?'Free':p.shippingFee}<br><small>${p.desc?.substring(0,60)}</small></div><div><button class="btn btn-sm" onclick="editProduct(${p.id})">✏️ Edit</button><button class="btn btn-sm" onclick="deleteProduct(${p.id})">🗑️ Delete</button></div></div>`).join(''); 
+        let usersList = document.getElementById('adminUsersList'); 
+        if(usersList) usersList.innerHTML = users.filter(u=>u.role!=='admin').map(u=>`<div class="card"><b>${u.name}</b> (${u.email}) Approved: ${u.approved?"✅":"❌"} <button class="btn btn-sm" onclick="approveUser(${u.id})">Approve</button> <button class="btn btn-sm" onclick="deleteUser(${u.id})">Delete</button></div>`).join(''); 
+        let coursesDiv = document.getElementById('adminCoursesList'); 
+        if(coursesDiv) coursesDiv.innerHTML = courses.map(c=>`<div class="card"><b>${c.name}</b> ${c.duration} - MWK ${c.fee}<button class="btn btn-sm" onclick="deleteCourse(${c.id})">Delete</button></div>`).join(''); 
+        let fbAdmin = document.getElementById('adminFeedbackList'); 
+        if(fbAdmin) fbAdmin.innerHTML = feedbacks.map(f=>`<div class="card">⭐ ${f.rating}/5: ${f.message}</div>`).join(''); 
+        let ordersAdmin = document.getElementById('adminOrdersList'); 
+        if(ordersAdmin) ordersAdmin.innerHTML = orders.map(o=>`<div class="order-card"><b>Order #${o.id}</b> - Total MWK ${o.total} - Status: ${o.status} - ${o.address}</div>`).join(''); 
+    }
+    
+    function deleteProduct(id){ products = products.filter(p=>p.id!==id); saveAllToLocal(); renderAdminIfNeeded(); renderMarketplace(); renderHome(); renderServicesFull(); renderPortfolio(); }
+    function approveUser(id){ let u = users.find(u=>u.id===id); if(u) u.approved=true; saveAllToLocal(); renderAdminIfNeeded(); }
+    function deleteUser(id){ users = users.filter(u=>u.id!==id); saveAllToLocal(); if(currentUser?.id===id) logout(); renderAdminIfNeeded(); }
+    
+    function editProduct(id){
+        let product = products.find(p=>p.id===id);
+        if(product){
+            openProductModal(product);
+        }
+    }
+    
+    function openProductModal(prod=null){ 
+        document.getElementById('productModalTitle').innerText = prod ? "✏️ Edit Product" : "➕ Add New Product"; 
+        window.editProductId = prod ? prod.id : null;
+        document.getElementById('prodName').value = prod ? prod.name : ''; 
+        document.getElementById('prodCategory').value = prod ? prod.category : 'Laptops'; 
+        document.getElementById('prodPrice').value = prod ? prod.price : ''; 
+        document.getElementById('prodStock').value = prod ? prod.stock : ''; 
+        document.getElementById('prodCondition').value = prod ? prod.condition : 'New'; 
+        document.getElementById('prodShippingType').value = prod ? prod.shippingType : 'free'; 
+        document.getElementById('prodShippingFee').value = prod ? (prod.shippingFee||0) : ''; 
+        document.getElementById('prodDesc').value = prod ? prod.desc : ''; 
+        let preview = document.getElementById('prodImagePreview');
+        let hiddenBase64 = document.getElementById('prodImageBase64');
+        if(prod && prod.image && prod.image.startsWith('data:image')){
+            preview.src = prod.image;
+            preview.style.display = 'block';
+            hiddenBase64.value = prod.image;
+        } else if(prod && prod.image && !prod.image.startsWith('data:image')){
+            // external URL - show preview but we will keep as URL unless user uploads new image
+            preview.src = prod.image;
+            preview.style.display = 'block';
+            hiddenBase64.value = ''; // keep empty, will use existing image URL
+        } else {
+            preview.style.display = 'none';
+            hiddenBase64.value = '';
+        }
+        document.getElementById('prodImageFile').value = '';
+        document.getElementById('productModal').style.display='flex'; 
+    }
+    
+    function saveProduct(){ 
+        let productId = window.editProductId;
+        let existingProduct = productId ? products.find(p=>p.id===productId) : null;
+        let base64Image = document.getElementById('prodImageBase64').value;
+        let imageValue;
+        if(base64Image) imageValue = base64Image;
+        else if(existingProduct && existingProduct.image && !existingProduct.image.startsWith('data:image')) imageValue = existingProduct.image;
+        else imageValue = "https://picsum.photos/300/200";
+        
+        let newProd = { 
+            id: productId || Date.now(), 
+            name:document.getElementById('prodName').value, 
+            category:document.getElementById('prodCategory').value, 
+            price:parseFloat(document.getElementById('prodPrice').value), 
+            stock:parseInt(document.getElementById('prodStock').value), 
+            condition:document.getElementById('prodCondition').value, 
+            shippingType:document.getElementById('prodShippingType').value, 
+            shippingFee: parseFloat(document.getElementById('prodShippingFee').value)||0, 
+            image: imageValue, 
+            desc:document.getElementById('prodDesc').value 
+        }; 
+        if(productId){ 
+            let idx = products.findIndex(p=>p.id===productId); 
+            if(idx !== -1) products[idx]=newProd; 
+        } else products.push(newProd); 
+        saveAllToLocal(); 
+        closeModal('productModal'); 
+        renderMarketplace(); 
+        renderHome(); 
+        renderServicesFull();
+        renderPortfolio();
+        renderAdminIfNeeded(); 
+        window.editProductId=null; 
+        showToast("Product saved successfully");
+    }
+    
+    // Image upload handler
+    document.addEventListener('DOMContentLoaded', function() {
+        let fileInput = document.getElementById('prodImageFile');
+        if(fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                let file = e.target.files[0];
+                if(file) {
+                    let reader = new FileReader();
+                    reader.onload = function(ev) {
+                        let preview = document.getElementById('prodImagePreview');
+                        preview.src = ev.target.result;
+                        preview.style.display = 'block';
+                        document.getElementById('prodImageBase64').value = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+    });
+    
+    function openCourseModal(){ document.getElementById('courseName').value=''; document.getElementById('courseDuration').value=''; document.getElementById('courseFee').value=''; document.getElementById('courseModal').style.display='flex'; }
+    function saveCourse(){ courses.push({ id:Date.now(), name:document.getElementById('courseName').value, duration:document.getElementById('courseDuration').value, fee:parseFloat(document.getElementById('courseFee').value) }); saveAllToLocal(); renderAdminIfNeeded(); renderTraining(); closeModal('courseModal'); }
+    function deleteCourse(id){ courses = courses.filter(c=>c.id!==id); saveAllToLocal(); renderAdminIfNeeded(); renderTraining(); }
+    function submitFeedback(msgId, ratingId){ let msg = document.getElementById(msgId).value; let rat = parseInt(document.getElementById(ratingId).value); if(!msg || rat<1||rat>5){ showToast("Valid review & rating 1-5"); return; } feedbacks.push({ id:Date.now(), message:msg, rating:rat, date:new Date().toLocaleString() }); saveAllToLocal(); document.getElementById(msgId).value=''; document.getElementById(ratingId).value=''; renderHome(); renderAdminIfNeeded(); let fbFullDiv = document.getElementById('feedbackFullList'); if(fbFullDiv) fbFullDiv.innerHTML = feedbacks.map(f=>`<div class="card"><i class="fas fa-star"></i> ${f.rating}/5 - ${f.message} <small>${f.date}</small></div>`).join(''); showToast("Review submitted"); }
+    function renderUserDashboard(){ if(!currentUser || currentUser.role==='admin') return; let userOrders = orders.filter(o=>o.userId === currentUser.id); document.getElementById('userOrdersList').innerHTML = userOrders.map(o=>`<div class="order-card">Order #${o.id} - Total MWK ${o.total} - Status: ${o.status} - Items: ${o.items.map(i=>i.name).join(', ')}</div>`).join('') || "<p>No orders</p>"; document.getElementById('userProfileInfo').innerHTML = `<p><strong>${currentUser.name}</strong><br>${currentUser.email}<br>District: ${currentUser.district}<br>Phone: ${currentUser.phone}</p>`; }
+    function processPayChanguPayment(){ if(!currentUser){ showToast("Please login first"); return; } if(cart.length===0){ showToast("Cart empty"); return; } let district = document.getElementById('checkoutDistrict').value; let town = document.getElementById('checkoutTown').value; let phone = document.getElementById('checkoutPhone').value; if(!town || !phone){ showToast("Fill shipping details"); return; } let subtotal = cart.reduce((s,i)=>s+i.price*i.quantity,0); let vat = subtotal*0.165; let shipping = cart.reduce((s,i)=>s+(i.shippingType==='free'?0:(i.shippingFee||0)*i.quantity),0); let total = subtotal+vat+shipping; let newOrder = { id:Date.now(), userId:currentUser.id, items:[...cart], total, status:"Paid (Demo)", address:`${town}, ${district}`, date:new Date().toISOString() }; orders.push(newOrder); cart = []; saveAllToLocal(); updateCartUI(); showToast(`Payment simulation successful! Order #${newOrder.id}`); showView('homeView'); renderUserDashboard(); renderAdminIfNeeded(); }
+    
+    function init(){ loadFullDatabase(); let savedUser = localStorage.getItem('chig_currentUser'); if(savedUser) { currentUser = JSON.parse(savedUser); let exists = users.find(u=>u.id===currentUser.id); if(exists && (exists.approved || exists.role==='admin')) currentUser = exists; else currentUser = null; } updateUIForUser(); renderHome(); renderMarketplace(); renderServicesFull(); renderTraining(); renderPortfolio(); setInterval(()=>{ let cats = [...new Set(products.map(p=>p.category))]; let catSelect = document.getElementById('filterCategory'); if(catSelect && catSelect.options.length<=1) { catSelect.innerHTML = '<option value="all">All Categories</option>'+cats.map(c=>`<option value="${c}">${c}</option>`).join(''); } },100); }
+    
+    window.addEventListener('DOMContentLoaded', init);
+    window.showView = showView; window.openAuthModal = openAuthModal; window.doLogin = doLogin; window.doRegister = doRegister; window.logout = logout; window.addToCart = addToCart; window.removeCartItem = removeCartItem; window.openProductModal = openProductModal; window.saveProduct = saveProduct; window.deleteProduct = deleteProduct; window.editProduct = editProduct; window.approveUser = approveUser; window.deleteUser = deleteUser; window.openCourseModal = openCourseModal; window.saveCourse = saveCourse; window.deleteCourse = deleteCourse; window.submitFeedback = submitFeedback; window.processPayChanguPayment = processPayChanguPayment; window.editProfile = editProfile; window.saveProfile = saveProfile; window.goToDashboard = goToDashboard; window.closeModal = closeModal;
 </script>
-<footer><div class="container"><p>© 2026 CHIG TECH & IT SOLUTIONS | Shipping fees per product</p></div></footer>
 </body>
 </html>
