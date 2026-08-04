@@ -2,390 +2,464 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>CHIG TECH & IT SOLUTIONS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #1e293b; transition: 0.2s; }
-        :root {
-            --primary: #D43F1A; --primary-dark: #B32D0C; --secondary: #0F2C2E;
-            --success: #059669; --warning: #f59e0b; --bg-card: #ffffff; --border: #e2e8f0;
-        }
-        body.dark { --bg-card: #1e1e2f; --border: #334155; background: #121212; color: #e2e8f0; }
-        .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
-        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 40px; font-weight: 600; border: none; cursor: pointer; transition: 0.2s; }
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-        .btn-secondary { background: var(--secondary); color: white; }
-        .btn-sm { padding: 4px 12px; font-size: 0.75rem; }
-        .topbar { background: var(--secondary); color: #cbd5e1; padding: 6px 0; font-size: 0.75rem; }
-        .topbar .container { display: flex; justify-content: space-between; flex-wrap: wrap; }
-        .topbar a { color: #fbbf24; margin-left: 16px; cursor: pointer; }
-        .main-header { background: var(--bg-card); box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-        .header-flex { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; flex-wrap: wrap; gap: 16px; }
-        .logo h1 { font-size: 1.5rem; font-weight: 800; background: linear-gradient(135deg, var(--secondary), var(--primary)); -webkit-background-clip: text; background-clip: text; color: transparent; cursor: pointer; }
-        .nav-menu { display: flex; gap: 6px; flex-wrap: wrap; }
-        .nav-menu a { text-decoration: none; font-weight: 600; color: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--primary); background: rgba(212,63,26,0.1); }
-        .cart-badge { background: var(--primary); color: white; border-radius: 30px; padding: 2px 8px; font-size: 0.7rem; margin-left: 6px; }
-        .view { display: none; animation: fadeIn 0.2s; }
-        .view.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .hero { background: linear-gradient(135deg, #0a0c10, #1e1a1a, var(--secondary)); color: white; padding: 56px 24px; border-radius: 28px; margin: 24px 0; text-align: center; }
-        .section-title { font-size: 1.6rem; font-weight: 700; margin: 36px 0 20px; color: var(--primary); border-left: 5px solid var(--primary); padding-left: 18px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
-        .card { background: var(--bg-card); border-radius: 20px; padding: 18px; border: 1px solid var(--border); transition: 0.2s; }
-        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
-        .card-img { width: 100%; height: 160px; object-fit: cover; border-radius: 14px; margin-bottom: 12px; background: #e2e8f0; }
-        .badge { display: inline-block; background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 10px; border-radius: 30px; margin-right: 6px; margin-top: 6px; }
-        .free-ship { background: var(--success); }
-        .filter-bar { background: var(--bg-card); padding: 16px; border-radius: 60px; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; border: 1px solid var(--border); }
-        input, select, textarea { background: var(--bg-card); border: 1px solid var(--border); color: inherit; border-radius: 40px; padding: 8px 14px; }
-        .dashboard-grid { display: grid; grid-template-columns: 260px 1fr; gap: 28px; margin: 28px 0; }
-        .sidebar { background: var(--bg-card); border-radius: 20px; padding: 20px; border: 1px solid var(--border); }
-        .sidebar a { display: block; padding: 10px 14px; border-radius: 12px; margin-bottom: 6px; cursor: pointer; font-weight: 500; }
-        .sidebar a:hover, .sidebar a.active { background: var(--primary); color: white; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1100; justify-content: center; align-items: center; padding: 20px; }
-        .modal-content { background: var(--bg-card); border-radius: 28px; padding: 28px; max-width: 650px; width: 100%; max-height: 85vh; overflow-y: auto; }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.85rem; }
-        .image-preview { width: 100%; max-height: 200px; object-fit: contain; border-radius: 12px; margin-top: 8px; border: 1px solid var(--border); background: #f0f0f0; }
-        footer { background: var(--secondary); color: #cbd5e1; padding: 32px 0 20px; margin-top: 60px; text-align: center; }
-        @media (max-width: 768px) { .dashboard-grid { grid-template-columns: 1fr; } }
-        .toast { position: fixed; bottom: 20px; right: 20px; background: var(--secondary); color: white; padding: 12px 24px; border-radius: 40px; z-index: 1200; animation: fadein 0.3s; }
-        .order-card { border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
-        .admin-product-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 16px; }
-        .admin-product-img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHIG TECH - I.T TO THE WORLD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="flag-bar" style="height:3px; background: linear-gradient(90deg, #D43F1A 33%, #000 33%, #000 66%, #059669 66%);"></div>
-<div class="topbar"><div class="container"><span><i class="fas fa-crown"></i> CHIG TECH & IT SOLUTIONS | Admin manages users, products, shipping fees</span><div><a id="navLoginBtn" onclick="openAuthModal()"><i class="fas fa-user"></i> Sign In</a><a id="navRegisterBtn" onclick="openAuthModal()"><i class="fas fa-user-plus"></i> Join Free</a><a onclick="showView('cartView')"><i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="cart-badge">0</span></a><a id="navDashboardBtn" style="display:none" onclick="goToDashboard()"><i class="fas fa-tachometer-alt"></i> Dashboard</a><a id="navLogoutBtn" style="display:none" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></div></div></div>
-<header class="main-header"><div class="container header-flex"><div class="logo" onclick="showView('homeView')"><h1>CHIG TECH HUB</h1></div><nav class="nav-menu"><a onclick="showView('homeView')" class="active">🏠 Home</a><a onclick="showView('marketplaceView')">📦 Marketplace</a><a onclick="showView('servicesView')">🛠️ Services</a><a onclick="showView('trainingView')">🎓 Courses</a><a onclick="showView('portfolioView')">📁 Portfolio</a><a onclick="showView('feedbackView')">⭐ Reviews</a><a onclick="showView('contactView')">📞 Contact</a></nav></div></header>
+    <!-- =========================================== -->
+    <!-- HEADER -->
+    <!-- =========================================== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="header-left">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img src="assets/images/logo.png" alt="CHIG TECH">
+                            <span>CHIG TECH</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search products, services..." id="searchInput">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="ai-toggle" onclick="toggleAI()" title="AI Assistant">
+                            <i class="fas fa-robot"></i>
+                        </button>
+                        <a href="pages/cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <a href="https://wa.me/265990068935" target="_blank" class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="pages/login.html" class="login-btn">
+                            <i class="fas fa-user"></i> Login
+                        </a>
+                        <div class="theme-toggle" onclick="toggleTheme()">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div class="currency-selector">
+                            <select id="currencySelect">
+                                <option value="MWK">MWK</option>
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<!-- Views -->
-<div id="homeView" class="view active"><div class="container"><div class="hero"><h1>CHIG TECH & <span style="color:var(--primary)">IT SOLUTIONS</span></h1><p>Admin: Manage products, users, approvals & shipping fees</p><button class="btn btn-primary" onclick="showView('marketplaceView')">🛍️ Shop Now</button></div><div class="section-title">🔥 Featured Products</div><div class="grid" id="featuredGrid"></div><div class="section-title">💻 IT Services</div><div class="grid" id="servicesHomeGrid"></div><div class="section-title">⭐ Latest Reviews</div><div id="feedbackHomeList"></div></div></div>
-<div id="marketplaceView" class="view"><div class="container"><div class="section-title">📦 Product Catalog</div><div class="filter-bar"><select id="filterCategory"><option value="all">All Categories</option></select><input type="number" id="minPrice" placeholder="Min MWK"><input type="number" id="maxPrice" placeholder="Max MWK"><select id="filterCondition"><option value="all">Any Condition</option><option value="New">New</option><option value="Used">Used</option><option value="Refurbished">Refurbished</option></select><input type="text" id="marketSearch" placeholder="Search..."></div><div class="grid" id="marketplaceGrid"></div></div></div>
-<div id="servicesView" class="view"><div class="container"><div class="section-title">🛠️ IT Services</div><div class="grid" id="servicesFullGrid"></div></div></div>
-<div id="trainingView" class="view"><div class="container"><div class="section-title">🎓 ICT Courses</div><div class="grid" id="trainingGrid"></div></div></div>
-<div id="portfolioView" class="view"><div class="container"><div class="section-title">📁 Portfolio & Stationery</div><div class="grid" id="portfolioGrid"></div></div></div>
-<div id="feedbackView" class="view"><div class="container"><div class="section-title">⭐ Customer Feedback</div><div id="feedbackFullList"></div><div style="background:var(--bg-card); border-radius:24px; padding:24px; margin-top:20px;"><textarea id="fullFeedbackMsg" rows="3" style="width:100%; padding:12px;" placeholder="Write your review..."></textarea><input type="number" id="fullFeedbackRating" placeholder="Rating 1-5" style="width:110px; margin-top:8px;"><button class="btn btn-primary" onclick="submitFeedback('fullFeedbackMsg','fullFeedbackRating')">Submit</button></div></div></div>
-<div id="contactView" class="view"><div class="container"><div class="section-title">📞 Contact</div><div style="max-width:600px; margin:0 auto; background:var(--bg-card); padding:28px; border-radius:28px;"><input id="contactName" placeholder="Name"><input id="contactEmail" placeholder="Email" style="margin-top:12px;"><textarea id="contactMsg" rows="4" placeholder="Message" style="margin-top:12px;"></textarea><button class="btn btn-primary" onclick="showToast('Message sent! We will reply soon.')">Send</button></div></div></div>
-<div id="cartView" class="view"><div class="container"><div class="section-title">🛒 Your Cart</div><div id="cartItemsContainer"></div><div id="cartSummary" style="background:var(--bg-card); border-radius:24px; padding:24px; margin-top:20px; display:none"><div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span id="cartSubtotal">MWK 0</span></div><div style="display:flex; justify-content:space-between; margin:8px 0;"><span>VAT 16.5%</span><span id="cartTax">MWK 0</span></div><div style="display:flex; justify-content:space-between;"><span>Shipping (per product fee)</span><span id="cartShipping">MWK 0</span></div><hr style="margin:12px 0;"><div style="display:flex; justify-content:space-between; font-weight:700"><span>Total</span><span id="cartTotalAmount">MWK 0</span></div><button class="btn btn-primary" onclick="showView('checkoutView')">Proceed to Checkout</button></div><div id="emptyCartMsg" style="text-align:center; padding:60px 0"><h3>Cart empty</h3></div></div></div>
-<div id="checkoutView" class="view"><div class="container"><div class="section-title">🔒 Checkout</div><div style="display:grid; grid-template-columns:1fr 1.5fr; gap:24px;"><div style="background:var(--bg-card); border-radius:24px; padding:24px;"><h4>Order Summary</h4><div id="checkoutItems"></div><hr><div style="display:flex; justify-content:space-between;"><span>Subtotal</span><span id="checkoutSubtotal">MWK 0</span></div><div style="display:flex; justify-content:space-between; margin:6px 0;"><span>VAT</span><span id="checkoutTax">MWK 0</span></div><div style="display:flex; justify-content:space-between;"><span>Shipping</span><span id="checkoutShipping">MWK 0</span></div><hr><div style="display:flex; justify-content:space-between; font-weight:700;"><strong>Total</strong><span id="checkoutTotal">MWK 0</span></div></div><div style="background:var(--bg-card); border-radius:24px; padding:24px;"><h4>Shipping Details</h4><select id="checkoutDistrict"><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option></select><input id="checkoutTown" placeholder="Town" style="margin-top:12px; width:100%;"><input id="checkoutPhone" placeholder="Phone" style="margin-top:12px; width:100%;"><button class="btn btn-primary" onclick="processPayChanguPayment()" style="width:100%; margin-top:16px;">Pay with PayChangu (Demo)</button></div></div></div></div>
+    <!-- =========================================== -->
+    <!-- NAVIGATION -->
+    <!-- =========================================== -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-toggle" onclick="toggleMobileNav()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/about.html">About</a></li>
+                <li class="dropdown">
+                    <a href="pages/products.html">Products <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="pages/products.html?category=computers">Computers & Laptops</a></li>
+                        <li><a href="pages/products.html?category=phones">Mobile Phones & Accessories</a></li>
+                        <li><a href="pages/products.html?category=printers">Printers & Office Equipment</a></li>
+                        <li><a href="pages/stationery.html">Stationery Shop</a></li>
+                        <li><a href="pages/products.html?category=networking">Networking Equipment</a></li>
+                        <li><a href="pages/products.html?category=digital">Digital Products</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="pages/services.html">Services <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="pages/services.html#software">Software Development</a></li>
+                        <li><a href="pages/services.html#web">Website Development</a></li>
+                        <li><a href="pages/services.html#mobile">Mobile App Development</a></li>
+                        <li><a href="pages/services.html#ai">AI Solutions</a></li>
+                        <li><a href="pages/services.html#erp">ERP Systems</a></li>
+                        <li><a href="pages/services.html#ecommerce">E-Commerce Solutions</a></li>
+                        <li><a href="pages/services.html#support">IT Support</a></li>
+                        <li><a href="pages/services.html#security">Networking & Security</a></li>
+                    </ul>
+                </li>
+                <li><a href="pages/education.html">Education</a></li>
+                <li><a href="pages/about.html#projects">Projects</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
-<!-- User Dashboard -->
-<div id="userDashboardView" class="view"><div class="container"><div class="dashboard-grid"><div class="sidebar"><a class="dashboard-tab active" data-tab="user-orders">📋 My Orders</a><a class="dashboard-tab" data-tab="user-profile">👤 Profile</a></div><div class="dashboard-content"><div id="user-orders" class="tab-content active"><div id="userOrdersList"></div></div><div id="user-profile" class="tab-content"><div id="userProfileInfo"></div><button class="btn btn-primary" onclick="editProfile()">Edit Profile</button></div></div></div></div></div>
+    <!-- =========================================== -->
+    <!-- HERO SECTION -->
+    <!-- =========================================== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>CHIG TECH & ICT SOLUTIONS</h1>
+                    <h2>"I.T TO THE WORLD"</h2>
+                    <p class="tagline">"One Step Problems Solved."</p>
+                    <p class="hero-description">
+                        Your trusted partner for ICT solutions, e-commerce, education, 
+                        and digital transformation in Malawi and beyond.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="pages/products.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i> Shop Now
+                        </a>
+                        <a href="pages/services.html" class="btn btn-secondary">
+                            <i class="fas fa-cogs"></i> Request Service
+                        </a>
+                        <a href="pages/education.html" class="btn btn-tertiary">
+                            <i class="fas fa-graduation-cap"></i> Join Training
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/images/hero-tech.png" alt="CHIG TECH Technology">
+                    <div class="floating-badges">
+                        <div class="badge"><i class="fas fa-rocket"></i> AI Powered</div>
+                        <div class="badge"><i class="fas fa-shield-alt"></i> Secure</div>
+                        <div class="badge"><i class="fas fa-headset"></i> 24/7 Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- Admin Dashboard -->
-<div id="adminDashboardView" class="view"><div class="container"><div class="dashboard-grid"><div class="sidebar"><a class="admin-tab active" data-tab="admin-products">📦 Products</a><a class="admin-tab" data-tab="admin-users">👥 Manage Users (Approve)</a><a class="admin-tab" data-tab="admin-courses">🎓 Courses</a><a class="admin-tab" data-tab="admin-feedback">⭐ Feedback</a><a class="admin-tab" data-tab="admin-orders">📋 Orders</a></div><div class="dashboard-content"><div id="admin-products" class="admin-tab-content active"><h3>Manage Products</h3><button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button><div id="adminProductsList"></div></div><div id="admin-users" class="admin-tab-content"><h3>User Accounts & Approvals</h3><div id="adminUsersList"></div></div><div id="admin-courses" class="admin-tab-content"><h3>Courses</h3><button class="btn btn-primary" onclick="openCourseModal()">+ Add Course</button><div id="adminCoursesList"></div></div><div id="admin-feedback" class="admin-tab-content"><div id="adminFeedbackList"></div></div><div id="admin-orders" class="admin-tab-content"><div id="adminOrdersList"></div></div></div></div></div></div>
+    <!-- =========================================== -->
+    <!-- FEATURES SECTION -->
+    <!-- =========================================== -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>What We Offer</h2>
+                <p>Comprehensive ICT solutions for modern businesses and individuals</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-laptop"></i></div>
+                    <h3>ICT Products</h3>
+                    <p>Quality computers, phones, accessories and stationery</p>
+                    <a href="pages/products.html">Browse Products →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code"></i></div>
+                    <h3>Software Development</h3>
+                    <p>Custom software solutions tailored to your needs</p>
+                    <a href="pages/services.html">Learn More →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI Solutions</h3>
+                    <p>Intelligent automation and business intelligence</p>
+                    <a href="pages/services.html#ai">Learn More →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>ICT Training</h3>
+                    <p>Online and physical courses for all levels</p>
+                    <a href="pages/education.html">Enroll Now →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3>E-Commerce</h3>
+                    <p>Complete online shopping experience with delivery</p>
+                    <a href="pages/products.html">Shop Now →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>IT Support</h3>
+                    <p>Professional technical support and maintenance</p>
+                    <a href="pages/services.html#support">Get Support →</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- Modals -->
-<div id="authModal" class="modal"><div class="modal-content"><h3>Sign In / Register</h3><input id="loginEmail" placeholder="Email" style="width:100%; margin:8px 0;"><input id="loginPassword" type="password" placeholder="Password" style="width:100%; margin:8px 0;"><button class="btn btn-primary" onclick="doLogin()">Sign In</button><hr style="margin:16px 0;"><h4>Create Account (Pending Admin Approval)</h4><input id="regName" placeholder="Full Name" style="width:100%; margin:8px 0;"><input id="regEmail" placeholder="Email" style="width:100%; margin:8px 0;"><input id="regPhone" placeholder="Phone" style="width:100%; margin:8px 0;"><select id="regDistrict" style="width:100%; margin:8px 0;"><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option></select><input id="regPassword" type="password" placeholder="Password" style="width:100%; margin:8px 0;"><button class="btn btn-primary" onclick="doRegister()">Join Free</button><button class="btn" onclick="closeModal('authModal')">Cancel</button></div></div>
-<div id="editProfileModal" class="modal"><div class="modal-content"><h3>Edit Profile</h3><input id="editName" style="width:100%; margin:8px 0;"><input id="editEmail" style="width:100%; margin:8px 0;"><input id="editPhone" style="width:100%; margin:8px 0;"><select id="editDistrict" style="width:100%; margin:8px 0;"></select><button class="btn btn-primary" onclick="saveProfile()">Save</button><button class="btn" onclick="closeModal('editProfileModal')">Cancel</button></div></div>
+    <!-- =========================================== -->
+    <!-- PRODUCTS SHOWCASE -->
+    <!-- =========================================== -->
+    <section class="featured-products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Discover our best-selling ICT products</p>
+            </div>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products loaded via JavaScript -->
+            </div>
+            <div class="view-all">
+                <a href="pages/products.html" class="btn btn-primary">View All Products</a>
+            </div>
+        </div>
+    </section>
 
-<!-- Product Modal with LOCAL IMAGE UPLOAD & EDIT SUPPORT -->
-<div id="productModal" class="modal"><div class="modal-content"><h3 id="productModalTitle">Add / Edit Product</h3><div class="form-group"><label>Product Name</label><input id="prodName" placeholder="e.g., HP Laptop"></div><div class="form-group"><label>Category</label><select id="prodCategory"><option>Laptops</option><option>IT Services</option><option>Stationery</option><option>Phone Accessories</option><option>Networking</option></select></div><div class="form-group"><label>Price (MWK)</label><input id="prodPrice" type="number"></div><div class="form-group"><label>Stock</label><input id="prodStock" type="number"></div><div class="form-group"><label>Condition</label><select id="prodCondition"><option>New</option><option>Used</option><option>Refurbished</option></select></div><div class="form-group"><label>Shipping Fee Type</label><select id="prodShippingType"><option value="free">Free Shipping</option><option value="paid">Paid (Fix)</option></select><input id="prodShippingFee" type="number" placeholder="Shipping fee MWK" style="margin-top:8px;"></div>
-<div class="form-group"><label>Product Image (Upload from computer)</label><input type="file" id="prodImageFile" accept="image/*"><img id="prodImagePreview" class="image-preview" style="display:none;"><input type="hidden" id="prodImageBase64" value=""></div>
-<div class="form-group"><label>Description</label><textarea id="prodDesc" rows="3"></textarea></div><button class="btn btn-primary" onclick="saveProduct()">Save Product</button><button class="btn" onclick="closeModal('productModal')">Cancel</button></div></div>
+    <!-- =========================================== -->
+    <!-- SERVICES SHOWCASE -->
+    <!-- =========================================== -->
+    <section class="services-showcase">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Professional ICT services for your business</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-software.jpg" alt="Software Development">
+                        <div class="service-overlay">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="service-info">
+                        <h3>Software Development</h3>
+                        <p>Custom software, business applications, and enterprise solutions</p>
+                        <a href="pages/services.html#software">Read More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-web.jpg" alt="Web Development">
+                        <div class="service-overlay">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                    </div>
+                    <div class="service-info">
+                        <h3>Web Development</h3>
+                        <p>Professional websites, e-commerce, and web applications</p>
+                        <a href="pages/services.html#web">Read More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="assets/images/service-ai.jpg" alt="AI Solutions">
+                        <div class="service-overlay">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                    <div class="service-info">
+                        <h3>AI Solutions</h3>
+                        <p>Artificial intelligence integration, automation, and business intelligence</p>
+                        <a href="pages/services.html#ai">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<div id="courseModal" class="modal"><div class="modal-content"><h3>Course</h3><input id="courseName" placeholder="Name"><input id="courseDuration" placeholder="Duration"><input id="courseFee" placeholder="Fee MWK"><button class="btn btn-primary" onclick="saveCourse()">Save</button><button class="btn" onclick="closeModal('courseModal')">Cancel</button></div></div>
+    <!-- =========================================== -->
+    <!-- STATISTICS -->
+    <!-- =========================================== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="1247">0</span>
+                    <span class="stat-label">Orders Delivered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="1847">0</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="500">0</span>
+                    <span class="stat-label">Products Available</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="98">0</span>
+                    <span class="stat-label">Projects Completed</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<script>
-    // DATABASE (full persistent)
-    let products = [], courses = [], feedbacks = [], orders = [], cart = [], users = [];
-    let currentUser = null;
-    
-    function saveAllToLocal() { 
-        localStorage.setItem('chig_products', JSON.stringify(products)); 
-        localStorage.setItem('chig_courses', JSON.stringify(courses)); 
-        localStorage.setItem('chig_feedbacks', JSON.stringify(feedbacks)); 
-        localStorage.setItem('chig_orders', JSON.stringify(orders)); 
-        localStorage.setItem('chig_cart', JSON.stringify(cart)); 
-        localStorage.setItem('chig_users', JSON.stringify(users)); 
-    }
-    
-    function ensureAdminExists() {
-        let adminExists = users.some(u => u.email.toLowerCase() === 'admin@chig.com');
-        if (!adminExists) {
-            users.push({
-                id: 1,
-                name: "Admin User",
-                email: "admin@chig.com",
-                password: "admin123",
-                role: "admin",
-                approved: true,
-                phone: "+265",
-                district: "Lilongwe"
-            });
-        } else {
-            let admin = users.find(u => u.email.toLowerCase() === 'admin@chig.com');
-            if (admin) {
-                admin.password = "admin123";
-                admin.role = "admin";
-                admin.approved = true;
-            }
-        }
-    }
-    
-    function loadFullDatabase() {
-        products = JSON.parse(localStorage.getItem('chig_products') || '[]');
-        if(products.length === 0) products = [
-            { id:1, name:"HP Pavilion Laptop", category:"Laptops", price:450000, stock:5, condition:"New", shippingType:"paid", shippingFee:5000, image:"https://picsum.photos/id/0/300/200", desc:"Core i7 16GB RAM, 512GB SSD" },
-            { id:2, name:"Cisco Router Setup", category:"IT Services", price:85000, stock:999, condition:"New", shippingType:"free", shippingFee:0, image:"https://picsum.photos/id/18/300/200", desc:"Professional configuration & installation" },
-            { id:3, name:"A4 Copy Paper 5 Reams", category:"Stationery", price:25000, stock:200, condition:"New", shippingType:"paid", shippingFee:2500, image:"https://picsum.photos/id/11/300/200", desc:"80gsm high quality paper" },
-            { id:4, name:"Server Maintenance", category:"IT Services", price:120000, stock:10, condition:"New", shippingType:"free", shippingFee:0, image:"https://picsum.photos/id/2/300/200", desc:"Monthly server maintenance contract" }
-        ];
-        courses = JSON.parse(localStorage.getItem('chig_courses') || '[]');
-        if(courses.length === 0) courses = [{ id:101, name:"Full Stack Web Dev", duration:"12 weeks", fee:150000 }, { id:102, name:"Cybersecurity Essentials", duration:"8 weeks", fee:120000 }];
-        feedbacks = JSON.parse(localStorage.getItem('chig_feedbacks') || '[]');
-        orders = JSON.parse(localStorage.getItem('chig_orders') || '[]');
-        cart = JSON.parse(localStorage.getItem('chig_cart') || '[]');
-        users = JSON.parse(localStorage.getItem('chig_users') || '[]');
-        ensureAdminExists();
-        saveAllToLocal();
-    }
-    
-    function showToast(msg) { let t = document.createElement('div'); t.className='toast'; t.innerText=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2500); }
-    function closeModal(id){ document.getElementById(id).style.display='none'; }
-    function openAuthModal(){ document.getElementById('authModal').style.display='flex'; }
-    function showView(viewId) { document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById(viewId).classList.add('active'); renderHome(); renderMarketplace(); renderServicesFull(); renderTraining(); renderPortfolio(); renderAdminIfNeeded(); }
-    function goToDashboard() { if(currentUser?.role === 'admin') showView('adminDashboardView'); else showView('userDashboardView'); renderUserDashboard(); renderAdminIfNeeded(); }
-    
-    function doLogin() { 
-        let email = document.getElementById('loginEmail').value.trim().toLowerCase();
-        let pwd = document.getElementById('loginPassword').value;
-        let user = users.find(u=>u.email.toLowerCase() === email && u.password === pwd);
-        if(!user){ showToast("Invalid credentials"); return; } 
-        if(!user.approved && user.role !== 'admin'){ showToast("Account pending admin approval"); return; } 
-        currentUser = user; 
-        localStorage.setItem('chig_currentUser', JSON.stringify(currentUser)); 
-        updateUIForUser(); 
-        closeModal('authModal'); 
-        showToast(`Welcome ${user.name}`); 
-        goToDashboard(); 
-    }
-    function doRegister() { 
-        let name = document.getElementById('regName').value; 
-        let email = document.getElementById('regEmail').value.trim().toLowerCase(); 
-        let phone = document.getElementById('regPhone').value; 
-        let district = document.getElementById('regDistrict').value; 
-        let pwd = document.getElementById('regPassword').value; 
-        if(users.find(u=>u.email.toLowerCase() === email)){ showToast("Email exists"); return; } 
-        let newUser = { id:Date.now(), name, email, phone, district, password:pwd, role:"customer", approved:false }; 
-        users.push(newUser); 
-        saveAllToLocal(); 
-        showToast("Registered! Await admin approval."); 
-        closeModal('authModal'); 
-    }
-    function logout() { currentUser=null; localStorage.removeItem('chig_currentUser'); updateUIForUser(); showView('homeView'); showToast("Logged out"); }
-    function updateUIForUser() { 
-        let isLogged = !!currentUser; 
-        document.getElementById('navLoginBtn').style.display = isLogged ? 'none' : 'inline-block'; 
-        document.getElementById('navRegisterBtn').style.display = isLogged ? 'none' : 'inline-block'; 
-        document.getElementById('navDashboardBtn').style.display = isLogged ? 'inline-block' : 'none'; 
-        document.getElementById('navLogoutBtn').style.display = isLogged ? 'inline-block' : 'none'; 
-        if(isLogged) document.getElementById('navDashboardBtn').innerHTML = `<i class="fas fa-tachometer-alt"></i> ${currentUser.role === 'admin' ? 'Admin' : 'Dashboard'}`; 
-        else document.getElementById('navDashboardBtn').style.display = 'none'; 
-    }
-    function editProfile() { 
-        let m = document.getElementById('editProfileModal'); 
-        document.getElementById('editName').value = currentUser.name; 
-        document.getElementById('editEmail').value = currentUser.email; 
-        document.getElementById('editPhone').value = currentUser.phone || ''; 
-        let sel = document.getElementById('editDistrict'); 
-        sel.innerHTML = '<option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option>'; 
-        sel.value = currentUser.district || 'Lilongwe'; 
-        m.style.display='flex'; 
-    }
-    function saveProfile() { 
-        currentUser.name = document.getElementById('editName').value; 
-        currentUser.email = document.getElementById('editEmail').value; 
-        currentUser.phone = document.getElementById('editPhone').value; 
-        currentUser.district = document.getElementById('editDistrict').value; 
-        let idx = users.findIndex(u=>u.id===currentUser.id); 
-        users[idx] = currentUser; 
-        saveAllToLocal(); 
-        localStorage.setItem('chig_currentUser', JSON.stringify(currentUser)); 
-        closeModal('editProfileModal'); 
-        showToast("Profile updated"); 
-        renderUserDashboard(); 
-    }
-    
-    function addToCart(prod, qty=1){ let existing = cart.find(i=>i.id===prod.id); if(existing) existing.quantity += qty; else cart.push({...prod, quantity:qty}); saveAllToLocal(); updateCartUI(); showToast("Added to cart"); }
-    function updateCartUI(){ document.getElementById('cartCount').innerText = cart.reduce((s,i)=>s+i.quantity,0); renderCartPage(); }
-    function removeCartItem(idx){ cart.splice(idx,1); saveAllToLocal(); updateCartUI(); renderMarketplace(); }
-    function renderCartPage(){ let container = document.getElementById('cartItemsContainer'); if(!container) return; if(cart.length===0){ document.getElementById('emptyCartMsg').style.display='block'; document.getElementById('cartSummary').style.display='none'; container.innerHTML=''; return; } document.getElementById('emptyCartMsg').style.display='none'; document.getElementById('cartSummary').style.display='block'; container.innerHTML = cart.map((item,i)=>`<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding:12px;"><div><strong>${item.name}</strong> x${item.quantity} <br>MWK ${item.price}</div><div>MWK ${item.price*item.quantity}<button class="btn btn-sm" onclick="removeCartItem(${i})">Remove</button></div></div>`).join(''); let subtotal = cart.reduce((s,i)=>s+i.price*i.quantity,0); let vat = subtotal*0.165; let shipping = cart.reduce((s,i)=>s+(i.shippingType==='free'?0:(i.shippingFee||0)*i.quantity),0); document.getElementById('cartSubtotal').innerText = `MWK ${subtotal.toFixed(0)}`; document.getElementById('cartTax').innerText = `MWK ${vat.toFixed(0)}`; document.getElementById('cartShipping').innerText = `MWK ${shipping.toFixed(0)}`; document.getElementById('cartTotalAmount').innerText = `MWK ${(subtotal+vat+shipping).toFixed(0)}`; }
-    
-    function getImageSrc(product) {
-        if(!product.image) return "https://picsum.photos/300/200";
-        if(product.image.startsWith('data:image')) return product.image;
-        return product.image;
-    }
-    
-    function renderHome(){ 
-        let featured = products.slice(0,4); 
-        let grid = document.getElementById('featuredGrid'); 
-        if(grid) grid.innerHTML = featured.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>MWK ${p.price}</p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Add to Cart</button></div>`).join(''); 
-        let services = products.filter(p=>p.category==='IT Services').slice(0,2); 
-        let servicesDiv = document.getElementById('servicesHomeGrid'); 
-        if(servicesDiv) servicesDiv.innerHTML = services.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>${p.desc}</p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Book</button></div>`).join(''); 
-        let fbDiv = document.getElementById('feedbackHomeList'); 
-        if(fbDiv) fbDiv.innerHTML = feedbacks.slice(-3).map(f=>`<div class="card"><i class="fas fa-star" style="color:gold;"></i> ${f.rating}/5 - ${f.message.substring(0,80)}</div>`).join(''); 
-    }
-    
-    function renderMarketplace(){ 
-        let categoryFilter = document.getElementById('filterCategory')?.value||'all'; 
-        let minP = parseFloat(document.getElementById('minPrice')?.value)||0; 
-        let maxP = parseFloat(document.getElementById('maxPrice')?.value)||Infinity; 
-        let cond = document.getElementById('filterCondition')?.value||'all'; 
-        let search = document.getElementById('marketSearch')?.value.toLowerCase()||''; 
-        let filtered = products.filter(p=>(categoryFilter==='all'||p.category===categoryFilter) && p.price>=minP && p.price<=maxP && (cond==='all'||p.condition===cond) && (p.name.toLowerCase().includes(search)||p.desc?.toLowerCase().includes(search))); 
-        let gridDiv = document.getElementById('marketplaceGrid'); 
-        if(gridDiv) gridDiv.innerHTML = filtered.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>MWK ${p.price} | ${p.condition}</p><span class="badge ${p.shippingType==='free'?'free-ship':''}">${p.shippingType==='free'?'🚚 Free Ship':`Ship MWK ${p.shippingFee}`}</span><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Add to Cart</button></div>`).join(''); 
-    }
-    
-    function renderServicesFull(){
-        let services = products.filter(p=>p.category === 'IT Services');
-        let grid = document.getElementById('servicesFullGrid');
-        if(grid) grid.innerHTML = services.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>${p.desc}</p><p><strong>MWK ${p.price}</strong></p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Book Service</button></div>`).join('');
-    }
-    
-    function renderTraining(){
-        let grid = document.getElementById('trainingGrid');
-        if(grid) grid.innerHTML = courses.map(c=>`<div class="card"><h4>${c.name}</h4><p>Duration: ${c.duration}</p><p>Fee: MWK ${c.fee}</p><button class="btn btn-primary btn-sm" onclick='showToast("Enrollment demo: Please contact admin")'>Enroll</button></div>`).join('');
-    }
-    
-    function renderPortfolio(){
-        let stationery = products.filter(p=>p.category === 'Stationery' || p.category === 'Phone Accessories' || p.category === 'Networking');
-        let grid = document.getElementById('portfolioGrid');
-        if(grid) grid.innerHTML = stationery.map(p=>`<div class="card"><img class="card-img" src="${getImageSrc(p)}"><h4>${p.name}</h4><p>MWK ${p.price}</p><button class="btn btn-primary btn-sm" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&apos;")},1)'>Buy Now</button></div>`).join('');
-    }
-    
-    function renderAdminIfNeeded(){ 
-        if(currentUser?.role !== 'admin') return; 
-        let prodList = document.getElementById('adminProductsList'); 
-        if(prodList) prodList.innerHTML = products.map(p=>`<div class="admin-product-item"><img class="admin-product-img" src="${getImageSrc(p)}"><div style="flex:1"><strong>${p.name}</strong> | MWK ${p.price} | Stock:${p.stock} | Ship: ${p.shippingType==='free'?'Free':p.shippingFee}<br><small>${p.desc?.substring(0,60)}</small></div><div><button class="btn btn-sm" onclick="editProduct(${p.id})">✏️ Edit</button><button class="btn btn-sm" onclick="deleteProduct(${p.id})">🗑️ Delete</button></div></div>`).join(''); 
-        let usersList = document.getElementById('adminUsersList'); 
-        if(usersList) usersList.innerHTML = users.filter(u=>u.role!=='admin').map(u=>`<div class="card"><b>${u.name}</b> (${u.email}) Approved: ${u.approved?"✅":"❌"} <button class="btn btn-sm" onclick="approveUser(${u.id})">Approve</button> <button class="btn btn-sm" onclick="deleteUser(${u.id})">Delete</button></div>`).join(''); 
-        let coursesDiv = document.getElementById('adminCoursesList'); 
-        if(coursesDiv) coursesDiv.innerHTML = courses.map(c=>`<div class="card"><b>${c.name}</b> ${c.duration} - MWK ${c.fee}<button class="btn btn-sm" onclick="deleteCourse(${c.id})">Delete</button></div>`).join(''); 
-        let fbAdmin = document.getElementById('adminFeedbackList'); 
-        if(fbAdmin) fbAdmin.innerHTML = feedbacks.map(f=>`<div class="card">⭐ ${f.rating}/5: ${f.message}</div>`).join(''); 
-        let ordersAdmin = document.getElementById('adminOrdersList'); 
-        if(ordersAdmin) ordersAdmin.innerHTML = orders.map(o=>`<div class="order-card"><b>Order #${o.id}</b> - Total MWK ${o.total} - Status: ${o.status} - ${o.address}</div>`).join(''); 
-    }
-    
-    function deleteProduct(id){ products = products.filter(p=>p.id!==id); saveAllToLocal(); renderAdminIfNeeded(); renderMarketplace(); renderHome(); renderServicesFull(); renderPortfolio(); }
-    function approveUser(id){ let u = users.find(u=>u.id===id); if(u) u.approved=true; saveAllToLocal(); renderAdminIfNeeded(); }
-    function deleteUser(id){ users = users.filter(u=>u.id!==id); saveAllToLocal(); if(currentUser?.id===id) logout(); renderAdminIfNeeded(); }
-    
-    function editProduct(id){
-        let product = products.find(p=>p.id===id);
-        if(product){
-            openProductModal(product);
-        }
-    }
-    
-    function openProductModal(prod=null){ 
-        document.getElementById('productModalTitle').innerText = prod ? "✏️ Edit Product" : "➕ Add New Product"; 
-        window.editProductId = prod ? prod.id : null;
-        document.getElementById('prodName').value = prod ? prod.name : ''; 
-        document.getElementById('prodCategory').value = prod ? prod.category : 'Laptops'; 
-        document.getElementById('prodPrice').value = prod ? prod.price : ''; 
-        document.getElementById('prodStock').value = prod ? prod.stock : ''; 
-        document.getElementById('prodCondition').value = prod ? prod.condition : 'New'; 
-        document.getElementById('prodShippingType').value = prod ? prod.shippingType : 'free'; 
-        document.getElementById('prodShippingFee').value = prod ? (prod.shippingFee||0) : ''; 
-        document.getElementById('prodDesc').value = prod ? prod.desc : ''; 
-        let preview = document.getElementById('prodImagePreview');
-        let hiddenBase64 = document.getElementById('prodImageBase64');
-        if(prod && prod.image && prod.image.startsWith('data:image')){
-            preview.src = prod.image;
-            preview.style.display = 'block';
-            hiddenBase64.value = prod.image;
-        } else if(prod && prod.image && !prod.image.startsWith('data:image')){
-            // external URL - show preview but we will keep as URL unless user uploads new image
-            preview.src = prod.image;
-            preview.style.display = 'block';
-            hiddenBase64.value = ''; // keep empty, will use existing image URL
-        } else {
-            preview.style.display = 'none';
-            hiddenBase64.value = '';
-        }
-        document.getElementById('prodImageFile').value = '';
-        document.getElementById('productModal').style.display='flex'; 
-    }
-    
-    function saveProduct(){ 
-        let productId = window.editProductId;
-        let existingProduct = productId ? products.find(p=>p.id===productId) : null;
-        let base64Image = document.getElementById('prodImageBase64').value;
-        let imageValue;
-        if(base64Image) imageValue = base64Image;
-        else if(existingProduct && existingProduct.image && !existingProduct.image.startsWith('data:image')) imageValue = existingProduct.image;
-        else imageValue = "https://picsum.photos/300/200";
-        
-        let newProd = { 
-            id: productId || Date.now(), 
-            name:document.getElementById('prodName').value, 
-            category:document.getElementById('prodCategory').value, 
-            price:parseFloat(document.getElementById('prodPrice').value), 
-            stock:parseInt(document.getElementById('prodStock').value), 
-            condition:document.getElementById('prodCondition').value, 
-            shippingType:document.getElementById('prodShippingType').value, 
-            shippingFee: parseFloat(document.getElementById('prodShippingFee').value)||0, 
-            image: imageValue, 
-            desc:document.getElementById('prodDesc').value 
-        }; 
-        if(productId){ 
-            let idx = products.findIndex(p=>p.id===productId); 
-            if(idx !== -1) products[idx]=newProd; 
-        } else products.push(newProd); 
-        saveAllToLocal(); 
-        closeModal('productModal'); 
-        renderMarketplace(); 
-        renderHome(); 
-        renderServicesFull();
-        renderPortfolio();
-        renderAdminIfNeeded(); 
-        window.editProductId=null; 
-        showToast("Product saved successfully");
-    }
-    
-    // Image upload handler
-    document.addEventListener('DOMContentLoaded', function() {
-        let fileInput = document.getElementById('prodImageFile');
-        if(fileInput) {
-            fileInput.addEventListener('change', function(e) {
-                let file = e.target.files[0];
-                if(file) {
-                    let reader = new FileReader();
-                    reader.onload = function(ev) {
-                        let preview = document.getElementById('prodImagePreview');
-                        preview.src = ev.target.result;
-                        preview.style.display = 'block';
-                        document.getElementById('prodImageBase64').value = ev.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-        }
-    });
-    
-    function openCourseModal(){ document.getElementById('courseName').value=''; document.getElementById('courseDuration').value=''; document.getElementById('courseFee').value=''; document.getElementById('courseModal').style.display='flex'; }
-    function saveCourse(){ courses.push({ id:Date.now(), name:document.getElementById('courseName').value, duration:document.getElementById('courseDuration').value, fee:parseFloat(document.getElementById('courseFee').value) }); saveAllToLocal(); renderAdminIfNeeded(); renderTraining(); closeModal('courseModal'); }
-    function deleteCourse(id){ courses = courses.filter(c=>c.id!==id); saveAllToLocal(); renderAdminIfNeeded(); renderTraining(); }
-    function submitFeedback(msgId, ratingId){ let msg = document.getElementById(msgId).value; let rat = parseInt(document.getElementById(ratingId).value); if(!msg || rat<1||rat>5){ showToast("Valid review & rating 1-5"); return; } feedbacks.push({ id:Date.now(), message:msg, rating:rat, date:new Date().toLocaleString() }); saveAllToLocal(); document.getElementById(msgId).value=''; document.getElementById(ratingId).value=''; renderHome(); renderAdminIfNeeded(); let fbFullDiv = document.getElementById('feedbackFullList'); if(fbFullDiv) fbFullDiv.innerHTML = feedbacks.map(f=>`<div class="card"><i class="fas fa-star"></i> ${f.rating}/5 - ${f.message} <small>${f.date}</small></div>`).join(''); showToast("Review submitted"); }
-    function renderUserDashboard(){ if(!currentUser || currentUser.role==='admin') return; let userOrders = orders.filter(o=>o.userId === currentUser.id); document.getElementById('userOrdersList').innerHTML = userOrders.map(o=>`<div class="order-card">Order #${o.id} - Total MWK ${o.total} - Status: ${o.status} - Items: ${o.items.map(i=>i.name).join(', ')}</div>`).join('') || "<p>No orders</p>"; document.getElementById('userProfileInfo').innerHTML = `<p><strong>${currentUser.name}</strong><br>${currentUser.email}<br>District: ${currentUser.district}<br>Phone: ${currentUser.phone}</p>`; }
-    function processPayChanguPayment(){ if(!currentUser){ showToast("Please login first"); return; } if(cart.length===0){ showToast("Cart empty"); return; } let district = document.getElementById('checkoutDistrict').value; let town = document.getElementById('checkoutTown').value; let phone = document.getElementById('checkoutPhone').value; if(!town || !phone){ showToast("Fill shipping details"); return; } let subtotal = cart.reduce((s,i)=>s+i.price*i.quantity,0); let vat = subtotal*0.165; let shipping = cart.reduce((s,i)=>s+(i.shippingType==='free'?0:(i.shippingFee||0)*i.quantity),0); let total = subtotal+vat+shipping; let newOrder = { id:Date.now(), userId:currentUser.id, items:[...cart], total, status:"Paid (Demo)", address:`${town}, ${district}`, date:new Date().toISOString() }; orders.push(newOrder); cart = []; saveAllToLocal(); updateCartUI(); showToast(`Payment simulation successful! Order #${newOrder.id}`); showView('homeView'); renderUserDashboard(); renderAdminIfNeeded(); }
-    
-    function init(){ loadFullDatabase(); let savedUser = localStorage.getItem('chig_currentUser'); if(savedUser) { currentUser = JSON.parse(savedUser); let exists = users.find(u=>u.id===currentUser.id); if(exists && (exists.approved || exists.role==='admin')) currentUser = exists; else currentUser = null; } updateUIForUser(); renderHome(); renderMarketplace(); renderServicesFull(); renderTraining(); renderPortfolio(); setInterval(()=>{ let cats = [...new Set(products.map(p=>p.category))]; let catSelect = document.getElementById('filterCategory'); if(catSelect && catSelect.options.length<=1) { catSelect.innerHTML = '<option value="all">All Categories</option>'+cats.map(c=>`<option value="${c}">${c}</option>`).join(''); } },100); }
-    
-    window.addEventListener('DOMContentLoaded', init);
-    window.showView = showView; window.openAuthModal = openAuthModal; window.doLogin = doLogin; window.doRegister = doRegister; window.logout = logout; window.addToCart = addToCart; window.removeCartItem = removeCartItem; window.openProductModal = openProductModal; window.saveProduct = saveProduct; window.deleteProduct = deleteProduct; window.editProduct = editProduct; window.approveUser = approveUser; window.deleteUser = deleteUser; window.openCourseModal = openCourseModal; window.saveCourse = saveCourse; window.deleteCourse = deleteCourse; window.submitFeedback = submitFeedback; window.processPayChanguPayment = processPayChanguPayment; window.editProfile = editProfile; window.saveProfile = saveProfile; window.goToDashboard = goToDashboard; window.closeModal = closeModal;
-</script>
+    <!-- =========================================== -->
+    <!-- TESTIMONIALS -->
+    <!-- =========================================== -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Real feedback from real customers</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "CHIG TECH delivered excellent service. My laptop was delivered on time 
+                        and in perfect condition. Highly recommend!"
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/avatar1.jpg" alt="John Banda">
+                        <div>
+                            <h4>John Banda</h4>
+                            <span>Business Owner, Zomba</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "The web development team at CHIG TECH created a stunning website for my 
+                        business. Professional and affordable."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/avatar2.jpg" alt="Mary Phiri">
+                        <div>
+                            <h4>Mary Phiri</h4>
+                            <span>Entrepreneur, Blantyre</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "I completed the Web Development course at CHIG TECH. The training was 
+                        practical and the instructors were knowledgeable."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="assets/images/avatar3.jpg" alt="Peter Zulu">
+                        <div>
+                            <h4>Peter Zulu</h4>
+                            <span>Student, Lilongwe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================== -->
+    <!-- AI ASSISTANT FLOATING CHAT -->
+    <!-- =========================================== -->
+    <div class="ai-assistant" id="aiAssistant">
+        <div class="ai-toggle-btn" onclick="toggleAI()">
+            <i class="fas fa-robot"></i>
+            <span>AI Assistant</span>
+        </div>
+        <div class="ai-chat-window" id="aiChatWindow">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <i class="fas fa-robot"></i>
+                    <span>CHIG TECH AI Assistant</span>
+                </div>
+                <button onclick="toggleAI()" class="ai-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ai-chat-messages" id="aiMessages">
+                <div class="ai-message ai-message-bot">
+                    <div class="ai-message-content">
+                        Hello! I'm your CHIG TECH AI Assistant. 
+                        How can I help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="aiInput" placeholder="Type your message..." onkeypress="handleAIEnter(event)">
+                <button onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================== -->
+    <!-- FOOTER -->
+    <!-- =========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo-white.png" alt="CHIG TECH">
+                        <h3>CHIG TECH & ICT SOLUTIONS</h3>
+                    </div>
+                    <p>"I.T TO THE WORLD"</p>
+                    <p>"One Step Problems Solved."</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/265990068935"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="pages/products.html">Products</a></li>
+                        <li><a href="pages/services.html">Services</a></li>
+                        <li><a href="pages/education.html">Training</a></li>
+                        <li><a href="pages/about.html#projects">Projects</a></li>
+                        <li><a href="pages/contact.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="pages/services.html#software">Software Development</a></li>
+                        <li><a href="pages/services.html#web">Web Development</a></li>
+                        <li><a href="pages/services.html#ai">AI Solutions</a></li>
+                        <li><a href="pages/services.html#ecommerce">E-Commerce Solutions</a></li>
+                        <li><a href="pages/services.html#support">IT Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Namalaka, Behind Mubarak Complex College, Zomba, Malawi</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:+265990068935">+265 990 068 935</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/265990068935">+265 990 068 935</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:chigtechnologies@gmail.com">chigtechnologies@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CHIG TECH & ICT SOLUTIONS. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================== -->
+    <!-- SCRIPTS -->
+    <!-- =========================================== -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/ai-assistant.js"></script>
 </body>
 </html>
